@@ -8,7 +8,8 @@
 
 
 this will be the file structer of the full project 
-'''text
+
+```text
 insurance-fraud-detection/
 │
 ├── README.md                         []
@@ -114,7 +115,8 @@ insurance-fraud-detection/
     ├── cnn_documentation.md           [Abdelhak Mohamed]
     ├── nlp_documentation.md           [Kelanemer Khalil]
     └── rf_documentation.md            [Zanaz Ikram]
-'''
+
+```
 ## Responsibilities
 you’ll find the most important project files and a description of what each student is expected to do in them 
 
