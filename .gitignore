@@ -37,3 +37,9 @@ reports/results/predictions/**
 reports/figures/**/*.png
 !reports/figures/**/.gitkeep
 runs/
+
+
+# Environment variables
+.env
+.env.*
+!.env.example
