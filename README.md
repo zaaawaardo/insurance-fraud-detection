@@ -6,6 +6,21 @@
 | Kelanemer Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
+## Current status (2026-11-13)
+
+| Area | Owner | Status |
+|---|---|---|
+| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; YOLO/CNN code implemented; **models not trained locally** (GPU training recipe in `notebooks/04_image_training_colab.ipynb`) |
+| Text model | Kelanemer Khalil | Not started |
+| Tabular fraud model | Zanaz Ikram | Not started |
+
+The two image datasets are already present under `data/raw/vehicle_images/` and are
+**not** committed to Git. Verified facts, paths and known problems are documented in
+[`data/README.md`](data/README.md). Image architecture is in
+[`docs/architecture.md`](docs/architecture.md), the CNN baseline in
+[`docs/cnn_documentation.md`](docs/cnn_documentation.md), and measured dataset
+statistics in [`reports/results/metrics/`](reports/results/metrics/). Implementation
+state and next steps are in [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md).
 
 this will be the file structer of the full project 
 
@@ -32,6 +47,8 @@ insurance-fraud-detection/
 │
 ├── notebooks/
 │   ├── 01_image_exploration.ipynb     [Abdelhak Mohamed]
+│   ├── 01_image_annotation_analysis.ipynb [Abdelhak Mohamed]
+│   ├── 04_image_training_colab.ipynb  [Abdelhak Mohamed]  # GPU training recipe
 │   ├── 02_text_exploration.ipynb      [Kelanemer Khalil]
 │   └── 03_tabular_exploration.ipynb   [Zanaz Ikram]
 │
@@ -53,6 +70,28 @@ insurance-fraud-detection/
 │   │   ├── train.py                   [Abdelhak Mohamed]
 │   │   ├── predict.py                 [Abdelhak Mohamed]
 │   │   └── evaluate.py                [Abdelhak Mohamed]
+│   │
+│   ├── detection/                    # ADDED - primary image pipeline
+│   │   ├── damage_detector.py         [Abdelhak Mohamed]  # YOLO11n damage
+│   │   ├── part_detector.py           [Abdelhak Mohamed]  # YOLO11n parts
+│   │   └── associate.py               [Abdelhak Mohamed]  # damage -> part
+│   │
+│   ├── evaluation/                   # ADDED - image metrics
+│   │   ├── detection_metrics.py       [Abdelhak Mohamed]
+│   │   ├── classification_metrics.py  [Abdelhak Mohamed]
+│   │   └── visualize_results.py       [Abdelhak Mohamed]
+│   │
+│   ├── inference/                    # ADDED - public analyze_image()
+│   │   ├── predict.py                 [Abdelhak Mohamed]
+│   │   └── output_formatter.py        [Abdelhak Mohamed]
+│   │
+│   ├── severity/                     # ADDED - explicit "unavailable" contract
+│   │   ├── severity_labels.py         [Abdelhak Mohamed]
+│   │   └── severity_classifier.py     [Abdelhak Mohamed]
+│   │
+│   ├── preprocessing/                # ADDED - torch-ready helpers
+│   │   ├── image_preprocessing.py     [Abdelhak Mohamed]
+│   │   └── augmentation.py            [Abdelhak Mohamed]
 │   │
 │   ├── text_model/                   # STUDENT 2
 │   │   ├── __init__.py
@@ -105,7 +144,10 @@ insurance-fraud-detection/
 │
 ├── scripts/                          # SHARED
 │   ├── train_all.py                   
-│   └── predict_claim.py               
+│   ├── predict_claim.py               
+│   ├── check_environment.py            [Abdelhak Mohamed]
+│   ├── inspect_dataset.py              [Abdelhak Mohamed]
+│   └── prepare_image_data.py           [Abdelhak Mohamed]
 │
 ├── demo/                              # SHARED
 │   └── app.py                         []
@@ -139,6 +181,53 @@ you’ll find the most important project files and a description of what each st
 - `src/integration/` — combine model outputs.
 - `src/utils/` — shared metrics and visualizations.
 - `scripts/` and `demo/` — connect and demonstrate the complete system.
+
+**Implementation status (2026-11-13)**
+- **Datasets verified on real files** (not synthetic): CarDD 4000 images / 8740
+  annotations; part/damage packages 1812 images / 24 851 polygons with 441 paired
+  images. Full details: [`data/README.md`](data/README.md).
+- **Implemented and unit-tested:** annotation readers, dataset inspector, YOLO
+  conversion, leakage-safe splits, YOLO11n detector/part wrappers, damage→part
+  association, CNN baseline (ResNet-18 multi-label), classification/detection metrics,
+  output formatter and the public `analyze_image()` interface.
+- **Processed YOLO datasets built** in `data/processed/images/` (git-ignored).
+- **Not trained locally.** No weights or model metrics exist yet; the laptop has no
+  NVIDIA GPU. The reproducible GPU recipe is
+  [`notebooks/04_image_training_colab.ipynb`](notebooks/04_image_training_colab.ipynb).
+- **Severity is always `"unknown"`** because neither dataset contains severity labels.
+  Do not report severity accuracy.
+
+Quick start (CPU-only: inspection and tests):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python scripts/inspect_dataset.py cardd --samples 6
+python scripts/inspect_dataset.py car_parts_and_damages --samples 6
+python scripts/prepare_image_data.py          # symlinks; add --copy to duplicate
+python -m pytest -q
+```
+
+To train on Google Colab / Kaggle, package the transfer archives first (details in
+[`data/README.md`](data/README.md#6-moving-the-data-to-google-colab-zip)):
+
+```bash
+python scripts/package_datasets.py
+# uploads: image_datasets.zip + insurance-fraud-detection-code.zip
+```
+
+> On Colab you may see a harmless `ipykernel` / `jupyter-client` dependency warning
+> from pip. `jupyterlab` and `ipykernel` are now commented out in `requirements.txt`
+> so they do not overwrite Colab's pinned notebook packages.
+
+Inference after training on Colab/Kaggle:
+
+```python
+from src.inference.predict import analyze_image
+print(analyze_image("path/to/car.jpg"))
+```
 
 ### 2. Kelanemer Khalil — Text model (NLP)
 

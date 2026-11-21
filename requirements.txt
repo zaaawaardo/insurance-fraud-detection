@@ -1,0 +1,28 @@
+# ============================================================================
+# Shared project dependencies.
+# Image module (Mohamed Abdelhak) needs the CPU-only block for data inspection
+# and the optional blocks only for training / inference with model weights.
+# ============================================================================
+
+# --- Data inspection and image preprocessing (CPU, works on a laptop) --------
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8
+pandas>=2.1
+pyyaml>=6.0
+tqdm>=4.66
+pytest>=8.0
+
+# Install these locally ONLY if you use Jupyter on your laptop:
+# jupyterlab>=4.0
+# ipykernel>=6.29        # Do NOT install on Colab: it pins ipykernel==6.17.1
+
+# --- Image model code (import guards allow these to be missing) --------------
+# Install ONLY on Google Colab / Kaggle GPU, not needed for data inspection.
+# torch>=2.4                 # PyTorch (CNN baseline)
+# torchvision>=0.19          # ResNet-18 backbone
+# ultralytics>=8.3           # YOLO11n damage / part detectors
+# scikit-learn>=1.4          # classification metrics
+# openpyxl>=3.1              # read CarDD image_info.xlsx if needed
+
+# --- Other team members (add your own dependencies below) --------------------
