@@ -1,6 +1,6 @@
 {
   "model": "Naive Bayes",
-  "train_seconds": 11.0,
+  "train_seconds": 8.7,
   "roc_auc": 0.4451,
   "pr_auc": 0.1011,
   "pr_auc_random_baseline": 0.1069,
