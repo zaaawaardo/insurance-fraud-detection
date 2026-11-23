@@ -6,12 +6,12 @@
 | Kelanemer Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
-## Current status (2026-11-13)
+## Current status (2026-11-23)
 
 | Area | Owner | Status |
 |---|---|---|
 | Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; YOLO/CNN code implemented; **models not trained locally** (GPU training recipe in `notebooks/04_image_training_colab.ipynb`) |
-| Text model | Kelanemer Khalil | Not started |
+| Text model | Kelanemer Khalil | tarined and completed the naive bayes model |
 | Tabular fraud model | Zanaz Ikram | Not started |
 
 The two image datasets are already present under `data/raw/vehicle_images/` and are
