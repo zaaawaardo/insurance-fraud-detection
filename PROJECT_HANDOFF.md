@@ -224,9 +224,17 @@ Full reports:
 
 ## 7. What is NOT done
 
-* **No model training.** No weights exist in `models/`.
-* **No model metrics.** `reports/results/cnn_results.md` contains only dataset
-  statistics and an explicit "not measured" status.
+* **Both YOLO detectors trained and evaluated; CNN not trained.** The damage detector
+  completed 100 epochs on Colab (resumed across T4 GPU and CPU sessions) and its
+  checkpoint is `models/damage_detection/yolo11n_cardd.pt`. The part detector completed
+  100 epochs and its checkpoint is `models/part_detection/yolo11n_parts.pt`.
+* **Both detector test metrics measured.**
+  `reports/results/detection_cardd_test.json` contains the CarDD test metrics
+  (mAP50 0.7091, mAP50-95 0.5585, Tesla T4) and
+  `reports/results/detection_car_parts_test.json` contains the Car Parts test metrics
+  (mAP50 0.8882, mAP50-95 0.6548, Tesla T4). Validation metrics are in the matching
+  `*_val.json` files. Only the CNN is still marked "not measured" in
+  `reports/results/cnn_results.md`.
 * **No severity model or labels.**
 * **No demo app / integration pipeline** (owned by the shared integration work).
 * **No text or tabular model** (other students).
@@ -240,20 +248,22 @@ Full reports:
 | 1 Project setup | COMPLETED |
 | 2 Dataset exploration | COMPLETED on real data |
 | 3 Data preparation | COMPLETED (YOLO datasets built + validated) |
-| 4 Model implementation | CODE COMPLETE, TRAINING PENDING (GPU) |
-| 5 Evaluation | PENDING (blocked on Phase 4) |
+| 4 Model implementation | BOTH YOLO DETECTORS TRAINED (100 epochs each); CNN pending |
+| 5 Evaluation | PARTIAL (both detector test + val metrics measured; CNN pending) |
 | 6 Inference interface | IMPLEMENTED; works once weights exist |
 
 ---
 
 ## 9. Next steps
 
-1. **Train on Colab/Kaggle.** Open `notebooks/04_image_training_colab.ipynb`, select a
-   GPU, mount the raw datasets, run `scripts/prepare_image_data.py --copy`, then train:
+1. **Train on Colab/Kaggle GPU.** Copy the Drive folders into local `/content` (or
+   Kaggle `/kaggle/working`), recreate symlinks to the local datasets, and run
+   `scripts/prepare_image_data.py` **without** `--copy`. Then train:
    * YOLO11n damage detector on `data/processed/images/cardd/data.yaml`;
    * YOLO11n part detector on `data/processed/images/car_parts/data.yaml`;
    * ResNet-18 CNN baseline on CarDD.
-2. **Copy weights back** to:
+2. **Copy weights back.** Ultralytics saves runs under
+   `runs/detect/<project>/<name>/weights/`; copy `best.pt` from there into:
    * `models/damage_detection/yolo11n_cardd.pt`
    * `models/part_detection/yolo11n_parts.pt`
    * `models/cnn/cardd_cnn.pt`

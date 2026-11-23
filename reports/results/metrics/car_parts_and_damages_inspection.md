@@ -99,6 +99,21 @@ Car parts and car damages dataset/
 NO severity labels found in class names or annotation field names. This does not prove none exist elsewhere (e.g. a separate file) - treat severity as NOT available until verified.
 []
 
+### Verification audit (2026-11-23)
+
+Re-checked the raw files directly:
+
+* Both `meta.json` files declare only part classes (21) and damage classes (8);
+  `tags` is empty in both.
+* All 1812 Supervisely annotation JSON files were parsed. Keys are only
+  `description, objects, size, tags`; object keys are `classTitle, geometryType,
+  points, tags, ...`. No tags exist anywhere and no annotation text contains
+  severity words (`sever`, `severe`, `moderate`, `minor`, `mild`, `slight`, `major`,
+  `grade`, `level`, `serious`, `intensity`, `degree`).
+* No filename in the dataset contains a severity word.
+
+Conclusion: severity is genuinely unlabelled. Severity output stays `"unknown"`.
+
 ## Part/damage pairing
 {
   "images_with_part_class": 998,

@@ -1,0 +1,32 @@
+{
+  "source": "Real Colab output provided by Mohamed Abdelhak after training/resuming the YOLO11n damage detector. No synthetic values.",
+  "model": "YOLO11n damage detector",
+  "dataset": "CarDD",
+  "split": "val",
+  "checkpoint": "runs/detect/models/damage_detection/weights/best.pt",
+  "training": {
+    "epochs_total": 100,
+    "resumed": true,
+    "devices": ["Tesla T4 (CUDA)", "Intel Xeon CPU"],
+    "batch_sizes_used": [16, 8],
+    "imgsz": 640
+  },
+  "results": {
+    "metrics/precision(B)": 0.6969881196056559,
+    "metrics/recall(B)": 0.6978964692232267,
+    "metrics/mAP50(B)": 0.703777039896064,
+    "metrics/mAP50-95(B)": 0.5567992106320366,
+    "fitness": 0.5567992106320366
+  },
+  "images": 810,
+  "instances": 1744,
+  "per_class": {
+    "dent": {"precision": 0.613, "recall": 0.537, "mAP50": 0.576, "mAP50-95": 0.316, "instances": 501},
+    "scratch": {"precision": 0.578, "recall": 0.559, "mAP50": 0.555, "mAP50-95": 0.308, "instances": 728},
+    "crack": {"precision": 0.398, "recall": 0.35, "mAP50": 0.265, "mAP50-95": 0.123, "instances": 177},
+    "glass shatter": {"precision": 0.938, "recall": 0.978, "mAP50": 0.993, "mAP50-95": 0.936, "instances": 135},
+    "lamp broken": {"precision": 0.74, "recall": 0.844, "mAP50": 0.858, "mAP50-95": 0.755, "instances": 141},
+    "tire flat": {"precision": 0.914, "recall": 0.919, "mAP50": 0.976, "mAP50-95": 0.902, "instances": 62}
+  },
+  "note": "This is the validation split used by Ultralytics after training. The official test split still needs an explicit model.val(..., split='test') call before results are final."
+}

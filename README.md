@@ -6,11 +6,11 @@
 | Kelanemer Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
-## Current status (2026-11-13)
+## Current status (2026-11-23)
 
 | Area | Owner | Status |
 |---|---|---|
-| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; YOLO/CNN code implemented; **models not trained locally** (GPU training recipe in `notebooks/04_image_training_colab.ipynb`) |
+| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; both YOLO detectors trained 100 epochs and evaluated on test (damage mAP50 0.709, parts mAP50 0.888); CNN still pending |
 | Text model | Kelanemer Khalil | Not started |
 | Tabular fraud model | Zanaz Ikram | Not started |
 
@@ -191,8 +191,14 @@ you’ll find the most important project files and a description of what each st
   association, CNN baseline (ResNet-18 multi-label), classification/detection metrics,
   output formatter and the public `analyze_image()` interface.
 - **Processed YOLO datasets built** in `data/processed/images/` (git-ignored).
-- **Not trained locally.** No weights or model metrics exist yet; the laptop has no
-  NVIDIA GPU. The reproducible GPU recipe is
+- **Both YOLO detectors trained and evaluated on test; CNN pending.** The laptop has
+  no NVIDIA GPU. On a Tesla T4 in Colab, the damage detector scored mAP50 0.7091 and
+  mAP50-95 0.5585 on the official CarDD test split
+  (`reports/results/detection_cardd_test.json`), and the part detector scored mAP50
+  0.8882 and mAP50-95 0.6548 on the Car Parts test split
+  (`reports/results/detection_car_parts_test.json`). Validation metrics are saved in
+  the matching `*_val.json` files. The CNN baseline is still pending. The reproducible
+  recipe is
   [`notebooks/04_image_training_colab.ipynb`](notebooks/04_image_training_colab.ipynb).
 - **Severity is always `"unknown"`** because neither dataset contains severity labels.
   Do not report severity accuracy.
@@ -221,6 +227,9 @@ python scripts/package_datasets.py
 > On Colab you may see a harmless `ipykernel` / `jupyter-client` dependency warning
 > from pip. `jupyterlab` and `ipykernel` are now commented out in `requirements.txt`
 > so they do not overwrite Colab's pinned notebook packages.
+
+> Ultralytics writes runs under `runs/detect/<project>/<name>/weights/`. Copy `best.pt`
+> from there into `models/...` before calling `analyze_image()`.
 
 Inference after training on Colab/Kaggle:
 

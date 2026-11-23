@@ -1,0 +1,32 @@
+{
+  "source": "Real Colab test-split evaluation output provided by Mohamed Abdelhak. No synthetic values.",
+  "model": "YOLO11n damage detector",
+  "dataset": "CarDD",
+  "split": "test",
+  "checkpoint": "models/damage_detection/yolo11n_cardd.pt",
+  "hardware": "Tesla T4 (CUDA), Colab",
+  "imgsz": 640,
+  "images": 374,
+  "instances": 785,
+  "results": {
+    "metrics/precision(B)": 0.7086850804476529,
+    "metrics/recall(B)": 0.690031036504644,
+    "metrics/mAP50(B)": 0.7090839211249537,
+    "metrics/mAP50-95(B)": 0.5584505834070795,
+    "fitness": 0.5584505834070795
+  },
+  "speed_ms_per_image": {
+    "preprocess": 1.8,
+    "inference": 4.2,
+    "loss": 0.0,
+    "postprocess": 2.6
+  },
+  "per_class": {
+    "dent": {"precision": 0.624, "recall": 0.568, "mAP50": 0.588, "mAP50-95": 0.332, "images": 157, "instances": 236},
+    "scratch": {"precision": 0.623, "recall": 0.573, "mAP50": 0.589, "mAP50-95": 0.317, "images": 183, "instances": 307},
+    "crack": {"precision": 0.427, "recall": 0.357, "mAP50": 0.36, "mAP50-95": 0.189, "images": 48, "instances": 70},
+    "glass shatter": {"precision": 0.894, "recall": 1.0, "mAP50": 0.988, "mAP50-95": 0.933, "images": 71, "instances": 71},
+    "lamp broken": {"precision": 0.761, "recall": 0.829, "mAP50": 0.851, "mAP50-95": 0.723, "images": 65, "instances": 69},
+    "tire flat": {"precision": 0.923, "recall": 0.812, "mAP50": 0.878, "mAP50-95": 0.857, "images": 31, "instances": 32}
+  }
+}
