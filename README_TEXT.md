@@ -15,11 +15,9 @@ pip install "scikit-learn>=1.4" joblib
 
 `scikit-learn` and `joblib` are commented out in the shared `requirements.txt`; the text module needs both. For an API, add `fastapi uvicorn`.
 
-## Train from scratch
 
-### 1. Provide the CSV files
 
-Put the source files in `data/raw/text_reports/`:
+ source files in `data/raw/text_reports/`:
 
 | File | Required columns | Optional |
 |---|---|---|
@@ -28,21 +26,8 @@ Put the source files in `data/raw/text_reports/`:
 
 `FraudLabel` accepts `1/0`, `Yes/No`, `Fraud/Legitimate`, `true/false`. Unknown values raise an error. A source file with one label value for more than 50 rows is treated as unlabeled and scored after training.
 
-### 2. Clean and split
 
-```bash
-python -m src.data.preprocess_text
-```
-
-Options: `--train`, `--test`, `--out`, `--min-words` (default 5), `--use-test-labels`.
-
-Writes:
-- `data/processed/text/claims_clean.csv` — `row_id, ClaimID, Description, FraudLabel, text, split`
-- `data/processed/text/claims_unlabeled.csv` — unlabeled source rows
-
-Removes rows with fewer than 5 words, conflicting labels, and exact duplicates. The stratified 80/20 split is stored in the `split` column.
-
-### 3. Train
+### 2. Trainning
 
 ```bash
 python -m src.text_model.train
@@ -52,7 +37,7 @@ Options: `--data` (processed CSV), `--target-recall` (default 0.80), `--no-figur
 
 Tunes `alpha` and the n-gram range by 5-fold PR-AUC on training rows, picks the threshold from out-of-fold training predictions, evaluates on the test split, then refits the final model on all labelled rows.
 
-Writes:
+Writes
 
 | Path | Content |
 |---|---|
@@ -64,13 +49,8 @@ Writes:
 | `data/processed/text/text_scores_unlabeled.csv` | scores for unlabeled claims |
 | `reports/figures/nlp/*.png` | plots |
 
-### 4. Build the report
 
-```bash
-python -m src.text_model.compare
-```
-
-Writes `reports/results/nlp_results.md` and `reports/figures/nlp/comparison_pr_roc.png`. If `reports/results/transformer_test_predictions.csv` exists, it is included in the comparison.
+how to use the model
 
 ## Score a description
 
@@ -140,11 +120,7 @@ Open `http://localhost:8000/docs` to try it.
 
 `notebooks/02a_text_data_processing.ipynb` and `notebooks/02b_text_train_save_model.ipynb` show the same pipeline step by step. They use `../data/...` paths, so run them from the `notebooks/` directory.
 
-## Tests
-
-```bash
-python -m pytest tests/test_text_model.py -q
-```
+`
 
 ## Current results and limits
 
