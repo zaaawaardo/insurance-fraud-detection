@@ -230,6 +230,7 @@ print(analyze_image("path/to/car.jpg"))
 ```
 
 ### 2. Kelanemer Khalil — Text model (NLP)
+check README_TEXT.md for more info
 
 **Main files**
 - `notebooks/02_text_exploration.ipynb` — explore the text data.
