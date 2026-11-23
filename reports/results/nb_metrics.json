@@ -1,0 +1,17 @@
+{
+  "model": "Naive Bayes",
+  "train_seconds": 11.0,
+  "roc_auc": 0.4451,
+  "pr_auc": 0.1011,
+  "pr_auc_random_baseline": 0.1069,
+  "precision_at_recall_80": 0.1091,
+  "threshold": 0.0273,
+  "precision": 0.1034,
+  "recall": 0.8571,
+  "f1_fraud": 0.1846,
+  "flagged_share": 0.8855,
+  "tp": 12,
+  "fp": 104,
+  "fn": 2,
+  "tn": 13
+}
