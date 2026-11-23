@@ -3,7 +3,7 @@
 | Student | Main responsibility |
 |---|---|
 | Abdelhak Mohamed | Image processing and CNN |
-| Kelanemer Khalil | Text processing and NLP |
+| Kelanemer  Marouane Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
 ## Current status (2026-11-23)
