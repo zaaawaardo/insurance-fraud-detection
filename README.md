@@ -3,7 +3,7 @@
 | Student | Main responsibility |
 |---|---|
 | Abdelhak Mohamed | Image processing and CNN |
-| Kelanemer Khalil | Text processing and NLP |
+| Kelanemer  Marouane Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
 ## Current status (2026-11-23)
@@ -12,6 +12,8 @@
 |---|---|---|
 | Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; both YOLO detectors trained 100 epochs and evaluated on test (damage mAP50 0.709, parts mAP50 0.888); CNN still pending |
 | Text model | Kelanemer Khalil | Not started |
+| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; YOLO/CNN code implemented; **models not trained locally** (GPU training recipe in `notebooks/04_image_training_colab.ipynb`) |
+| Text model | Kelanemer Khalil | tarined and completed the naive bayes model |
 | Tabular fraud model | Zanaz Ikram | Not started |
 
 The two image datasets are already present under `data/raw/vehicle_images/` and are
@@ -239,6 +241,7 @@ print(analyze_image("path/to/car.jpg"))
 ```
 
 ### 2. Kelanemer Khalil — Text model (NLP)
+check README_TEXT.md for more info
 
 **Main files**
 - `notebooks/02_text_exploration.ipynb` — explore the text data.

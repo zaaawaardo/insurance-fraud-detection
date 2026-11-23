@@ -1,0 +1,29 @@
+{
+  "model": "TfidfVectorizer + MultinomialNB",
+  "alpha": 0.1,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "threshold": 0.027334864386423876,
+  "target_recall_on_train_oof": 0.8,
+  "cv_pr_auc": 0.1749,
+  "trained_on_rows": 652,
+  "train_seconds": 8.7,
+  "test_metrics": {
+    "roc_auc": 0.4451,
+    "pr_auc": 0.1011,
+    "pr_auc_random_baseline": 0.1069,
+    "precision_at_recall_80": 0.1091,
+    "threshold": 0.0273,
+    "precision": 0.1034,
+    "recall": 0.8571,
+    "f1_fraud": 0.1846,
+    "flagged_share": 0.8855,
+    "tp": 12,
+    "fp": 104,
+    "fn": 2,
+    "tn": 13
+  },
+  "preprocessing": "clean_text"
+}
