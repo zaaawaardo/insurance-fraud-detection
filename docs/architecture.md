@@ -231,6 +231,9 @@ The integration layer may rely on:
 * `analyze_image(path)` returning the schema above;
 * `detections` sorted by descending confidence;
 * `bbox` in original-image pixel coordinates `[x1, y1, x2, y2]`, or `null`;
+* no crack-based fraud evidence: crack is rare and weak (CNN F1 0.6452, detector
+  mAP50 0.36), so damage-consistency checks use dent, scratch, glass shatter and
+  tire flat;
 * explicit exceptions (`ModelsUnavailableError`, `DetectorUnavailableError`,
   `FileNotFoundError`) instead of placeholder results.
 
@@ -247,4 +250,7 @@ locally, but they are git-ignored and will not be present in a fresh clone.
 * Two degenerate line-shaped polygons are skipped when writing YOLO labels.
 * No vehicle identity or repair-cost labels.
 * CNN baseline cannot localise damage and is only a fallback/benchmark.
+* Crack is rare (898/8740 CarDD annotations, 48/374 test images, 70/785 detector
+  instances) and the weakest class (CNN F1 0.6452, detector mAP50 0.36); it is
+  excluded from fraud-consistency rules.
 * CNN and detector metrics are now recorded from the Colab run.

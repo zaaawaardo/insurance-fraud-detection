@@ -200,6 +200,10 @@ you’ll find the most important project files and a description of what each st
   (`reports/results/cnn_eval_test.json`). Validation metrics are in the matching
   `*_val.json` files and `reports/results/cnn_history.json`. The reproducible recipe
   is [`notebooks/04_image_training_colab.ipynb`](notebooks/04_image_training_colab.ipynb).
+- **Known limitation:** crack is rare (898/8740 CarDD annotations, 48/374 test images)
+  and the weakest class (CNN F1 0.6452, detector mAP50 0.36). It is recorded as a
+  limitation and excluded from fraud-consistency rules; dent, scratch, glass shatter
+  and tire flat are used instead.
 - **Weights:** all three image checkpoints are restored locally:
   `models/cnn/cardd_cnn.pt`, `models/damage_detection/yolo11n_cardd.pt` and
   `models/part_detection/yolo11n_parts.pt`. All `*.pt` files are git-ignored, so

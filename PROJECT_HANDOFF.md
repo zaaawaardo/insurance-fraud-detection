@@ -228,6 +228,10 @@ Full reports:
   `models/damage_detection/yolo11n_cardd.pt`, and the part detector at
   `models/part_detection/yolo11n_parts.pt`. They came from the Colab/Drive artefacts;
   `analyze_image()` can now run locally without retraining.
+* **Crack is a known weak class, not fraud evidence.** It is rare (898/8740 CarDD
+  annotations, 48/374 test images, 70/785 detector test instances) and thin, giving
+  CNN F1 0.6452 / detector mAP50 0.36. Keep it recorded as a limitation; any future
+  fraud-consistency rule must use dent, scratch, glass shatter and tire flat instead.
 * **No demo app / integration pipeline** (owned by the shared integration work).
 * **Text and tabular models were trained by the other students.** Their measured
   metrics are in `reports/results/nlp_results.md` and `README_TABULAR.md`; they are

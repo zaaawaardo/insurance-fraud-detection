@@ -237,6 +237,9 @@ hardware and duration with the results.
   vector as one dent and one scratch.
 * CarDD images vary in resolution; plain resize can distort thin damage such as
   cracks. Letterboxing is used by the detector path instead.
+* Crack is rare (898/8740 CarDD annotations, 48/374 test images) and weak (CNN F1
+  0.6452, detector mAP50 0.36). It is a recorded limitation, not fraud evidence; use
+  dent, scratch, glass shatter and tire flat for damage-consistency checks.
 * Test-set numbers are now recorded from the Colab run.
 * All image checkpoints are restored locally but git-ignored; a fresh clone needs the
   Drive artefacts to recreate them.

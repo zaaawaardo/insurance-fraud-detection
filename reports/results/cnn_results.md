@@ -294,6 +294,11 @@ Then `src.inference.predict.analyze_image()` works locally without retraining.
 
 * The CNN is a **classification baseline**: it cannot localise damage and is not the
   primary pipeline.
+* **Crack is rare and is a known weak class.** It accounts for 898 of 8740 CarDD
+  annotations (~10%), 48 of 374 test images (~13%) and 70 of 785 detector test
+  instances (~9%). CNN crack F1 is 0.6452 and detector crack mAP50 is 0.36. Treat it
+  as a limitation and **do not use crack detections as fraud evidence**; use dent,
+  scratch, glass shatter and tire flat for damage-consistency checks.
 * The CNN run stopped early at epoch 17: best validation macro-F1 was 0.8410 at
   epoch 12 and did not improve for 5 subsequent epochs.
 * All three image checkpoints are restored locally (git-ignored):
