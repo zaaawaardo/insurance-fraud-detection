@@ -26,7 +26,6 @@ MODELS_DIR = PROJECT_ROOT / "models"
 MODELS_CNN = MODELS_DIR / "cnn"
 MODELS_DAMAGE = MODELS_DIR / "damage_detection"
 MODELS_PART = MODELS_DIR / "part_detection"
-MODELS_SEVERITY = MODELS_DIR / "severity"
 
 REPORTS_DIR = PROJECT_ROOT / "reports"
 RESULTS_DIR = REPORTS_DIR / "results"
@@ -124,7 +123,6 @@ DAMAGE_NAME_HINTS = [
     "dent", "scratch", "crack", "broken", "shatter", "paint", "chip", "missing", "corrosion",
     "rust", "flat", "damage", "tear", "deform", "flaking", "lamp broken", "glass shatter", "tire flat",
 ]
-SEVERITY_NAME_HINTS = ["severity", "severe", "moderate", "minor", "mild", "slight", "major", "grade", "level"]
 CATEGORY_KIND_OVERRIDES: dict[str, str] = {}  # e.g. {"lamp broken": "damage"}
 
 # --- Canonical class lists (verified from the real annotation files) ----------

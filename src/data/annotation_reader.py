@@ -20,7 +20,7 @@ import yaml
 from src.config import IMAGE_EXTENSIONS
 
 # Object keys that are part of the Supervisely schema (everything else is
-# reported so a human can see whether it might contain severity information).
+# reported so a human can see what extra fields exist).
 _SUPERVISELY_STANDARD_KEYS = {
     "id", "classId", "classTitle", "description", "geometryType", "labelerLogin",
     "createdAt", "updatedAt", "tags", "points", "bitmap", "shape",
@@ -34,7 +34,7 @@ class Ann:
     category: str
     bbox: list | None = None         # [x1, y1, x2, y2] in pixels
     polygons: list = field(default_factory=list)  # list of flat [x1, y1, x2, y2, ...]
-    extra_keys: list = field(default_factory=list)  # non-standard keys found (could hold severity!)
+    extra_keys: list = field(default_factory=list)  # non-standard keys found in the annotation
     tags: list = field(default_factory=list)        # tag dicts/strings found on the object
 
 

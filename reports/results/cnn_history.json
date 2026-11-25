@@ -1,0 +1,145 @@
+{
+  "device": "cuda",
+  "backbone": "resnet18",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3118,
+      "val_loss": 0.26948,
+      "val_macro_f1": 0.7497,
+      "val_exact_match_accuracy": 0.5321,
+      "seconds": 75.72
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.20029,
+      "val_loss": 0.24851,
+      "val_macro_f1": 0.7836,
+      "val_exact_match_accuracy": 0.5309,
+      "seconds": 74.05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.15499,
+      "val_loss": 0.29688,
+      "val_macro_f1": 0.7952,
+      "val_exact_match_accuracy": 0.4864,
+      "seconds": 69.94
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.10817,
+      "val_loss": 0.30723,
+      "val_macro_f1": 0.776,
+      "val_exact_match_accuracy": 0.5346,
+      "seconds": 71.26
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.08342,
+      "val_loss": 0.34574,
+      "val_macro_f1": 0.7485,
+      "val_exact_match_accuracy": 0.5272,
+      "seconds": 68.04
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0562,
+      "val_loss": 0.33328,
+      "val_macro_f1": 0.76,
+      "val_exact_match_accuracy": 0.5469,
+      "seconds": 70.26
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0433,
+      "val_loss": 0.26762,
+      "val_macro_f1": 0.8213,
+      "val_exact_match_accuracy": 0.5778,
+      "seconds": 68.43
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03075,
+      "val_loss": 0.26666,
+      "val_macro_f1": 0.83,
+      "val_exact_match_accuracy": 0.5889,
+      "seconds": 67.55
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.02259,
+      "val_loss": 0.29033,
+      "val_macro_f1": 0.8087,
+      "val_exact_match_accuracy": 0.5556,
+      "seconds": 66.95
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.01606,
+      "val_loss": 0.27457,
+      "val_macro_f1": 0.8239,
+      "val_exact_match_accuracy": 0.6074,
+      "seconds": 67.94
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.01211,
+      "val_loss": 0.27391,
+      "val_macro_f1": 0.8354,
+      "val_exact_match_accuracy": 0.5901,
+      "seconds": 65.58
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.00819,
+      "val_loss": 0.26819,
+      "val_macro_f1": 0.841,
+      "val_exact_match_accuracy": 0.6222,
+      "seconds": 67.56
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.00602,
+      "val_loss": 0.26736,
+      "val_macro_f1": 0.8367,
+      "val_exact_match_accuracy": 0.6235,
+      "seconds": 65.83
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.00608,
+      "val_loss": 0.27014,
+      "val_macro_f1": 0.8401,
+      "val_exact_match_accuracy": 0.6037,
+      "seconds": 67.41
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.00463,
+      "val_loss": 0.26774,
+      "val_macro_f1": 0.838,
+      "val_exact_match_accuracy": 0.6074,
+      "seconds": 65.09
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.00405,
+      "val_loss": 0.26812,
+      "val_macro_f1": 0.839,
+      "val_exact_match_accuracy": 0.6099,
+      "seconds": 67.12
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.00375,
+      "val_loss": 0.27018,
+      "val_macro_f1": 0.8388,
+      "val_exact_match_accuracy": 0.6086,
+      "seconds": 65.1
+    }
+  ],
+  "best_val_macro_f1": 0.841,
+  "best_epoch": 12,
+  "checkpoint": "/content/insurance-fraud-detection/models/cnn/cardd_cnn.pt"
+}

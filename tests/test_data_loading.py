@@ -55,7 +55,7 @@ def coco_root(tmp_path):
                        {"id": 2, "file_name": "b.jpg", "width": 100, "height": 80}],
             "categories": [{"id": 1, "name": "dent"}, {"id": 2, "name": "front_bumper"}, {"id": 3, "name": "unused"}],
             "annotations": [{"id": 1, "image_id": 1, "category_id": 1, "bbox": [10, 10, 20, 20],
-                             "segmentation": [[10, 10, 30, 10, 30, 30]], "area": 400, "severity": "minor"},
+                             "segmentation": [[10, 10, 30, 10, 30, 30]], "area": 400},
                             {"id": 2, "image_id": 1, "category_id": 2, "bbox": [0, 0, 50, 50], "area": 2500},
                             {"id": 3, "image_id": 2, "category_id": 1, "bbox": [5, 5, 10, 10], "area": 100}]}
     (tmp_path / "ann.json").write_text(json.dumps(coco))
@@ -78,7 +78,6 @@ def test_report(coco_root, tmp_path):
     st = rep["annotation_sets"][0]
     assert st["annotations_per_class"] == {"dent": 2, "front_bumper": 1}
     assert st["unused_declared_categories"] == ["unused"]
-    assert rep["severity_scan"]["hits"], "extra 'severity' field should be flagged"
     assert rep["pairing_scan"]["images_with_both_part_and_damage"] == 1   # a.jpg has dent + front_bumper
     assert (tmp_path / "out/unit_test_inspection.md").exists()
 
@@ -105,12 +104,6 @@ def test_supervisely_pairing_and_roles(tmp_path):
     assert rep["pairing_scan"]["images_with_both_part_and_damage"] == 1
     # folder-name vs content mismatch must be surfaced, not hidden
     assert any("Folder name suggests" in n for s in rep["annotation_sets"] for n in s["notes"])
-
-
-def test_severity_tag_flagged(tmp_path):
-    _supervisely(tmp_path, "pkg", "Dent", tags=[{"name": "severity", "value": "minor"}])
-    rep = inspect_dataset(tmp_path, "tag_unit", tmp_path / "out")
-    assert any(h["where"] == "annotation tag" for h in rep["severity_scan"]["hits"])
 
 
 def test_yolo_discovery(tmp_path):

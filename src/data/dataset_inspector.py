@@ -2,8 +2,8 @@
 
 WHY THIS FILE EXISTS
 Phase 2 requires: count images/classes, find corrupted + duplicate images,
-check class imbalance, check whether severity labels exist, and check whether
-any image has BOTH part and damage annotations. This module does all of that
+check class imbalance, and check whether any image has BOTH part and damage
+annotations. This module does all of that
 by reading what is actually on disk and writing a JSON + Markdown report.
 It never invents numbers: anything it cannot measure is reported as such.
 """
@@ -140,25 +140,6 @@ def set_statistics(s) -> dict:
     }
 
 
-def severity_scan(sets: list) -> dict:
-    """Look for ANY sign of severity labels in class names or extra annotation fields."""
-    hits = []
-    for s in sets:
-        for c in s.categories:
-            if any(h in str(c).lower() for h in config.SEVERITY_NAME_HINTS):
-                hits.append({"set": s.source, "where": "class name", "value": c})
-        for k in {k for a in s.anns for k in a.extra_keys if k}:
-            if any(h in str(k).lower() for h in config.SEVERITY_NAME_HINTS):
-                hits.append({"set": s.source, "where": "annotation field", "value": k})
-        for t in {t for a in s.anns for t in a.tags if t}:
-            if any(h in str(t).lower() for h in config.SEVERITY_NAME_HINTS):
-                hits.append({"set": s.source, "where": "annotation tag", "value": t})
-    verdict = ("POSSIBLE severity information found - inspect manually before using it." if hits else
-               "NO severity labels found in class names or annotation field names. This does not prove none exist "
-               "elsewhere (e.g. a separate file) - treat severity as NOT available until verified.")
-    return {"hits": hits, "verdict": verdict}
-
-
 def pairing_scan(sets: list) -> dict:
     """How many images carry BOTH a part-type and a damage-type class? (uses name hints -> must be confirmed)."""
     kinds = defaultdict(set)
@@ -206,7 +187,6 @@ def inspect_dataset(root: Path, name: str, out_dir: Path | None = None) -> dict:
         "listed_in_annotations_but_missing_on_disk": sorted(listed - disk_names)[:50],
         "n_listed_in_annotations_but_missing_on_disk": len(listed - disk_names),
         "n_on_disk_but_in_no_annotation_set": len(disk_names - listed),
-        "severity_scan": severity_scan(sets),
         "pairing_scan": pairing_scan(sets),
     }
     report["documented_vs_measured"] = documented_vs_measured(name, report)
@@ -253,7 +233,6 @@ def render_markdown(r: dict) -> str:
             L.append(f"| {c} | {n} | {s['images_per_class'].get(c)} | {s['category_kind_hints'].get(c)} |")
     L += ["", "## Problems", f"- Listed in annotations but missing on disk: {r['n_listed_in_annotations_but_missing_on_disk']}",
           f"- On disk but in no annotation set: {r['n_on_disk_but_in_no_annotation_set']}", f"- Unrecognised files: {r['unrecognised_files']}",
-          "", "## Severity labels", r["severity_scan"]["verdict"], str(r["severity_scan"]["hits"]),
           "", "## Part/damage pairing", json.dumps(r["pairing_scan"], indent=2), "", "## Documented vs measured"]
     L += [f"- {x}" for x in r["documented_vs_measured"]]
     return "\n".join(L) + "\n"

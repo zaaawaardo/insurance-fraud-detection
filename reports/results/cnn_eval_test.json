@@ -1,0 +1,90 @@
+{
+  "classes": {
+    "dent": {
+      "precision": 0.8208,
+      "recall": 0.9045,
+      "f1": 0.8606,
+      "support": 157,
+      "tp": 142,
+      "fp": 31,
+      "tn": 186,
+      "fn": 15,
+      "n": 374
+    },
+    "scratch": {
+      "precision": 0.8191,
+      "recall": 0.8907,
+      "f1": 0.8534,
+      "support": 183,
+      "tp": 163,
+      "fp": 36,
+      "tn": 155,
+      "fn": 20,
+      "n": 374
+    },
+    "crack": {
+      "precision": 0.6667,
+      "recall": 0.625,
+      "f1": 0.6452,
+      "support": 48,
+      "tp": 30,
+      "fp": 15,
+      "tn": 311,
+      "fn": 18,
+      "n": 374
+    },
+    "glass shatter": {
+      "precision": 0.9571,
+      "recall": 0.9437,
+      "f1": 0.9504,
+      "support": 71,
+      "tp": 67,
+      "fp": 3,
+      "tn": 300,
+      "fn": 4,
+      "n": 374
+    },
+    "lamp broken": {
+      "precision": 0.7077,
+      "recall": 0.7077,
+      "f1": 0.7077,
+      "support": 65,
+      "tp": 46,
+      "fp": 19,
+      "tn": 290,
+      "fn": 19,
+      "n": 374
+    },
+    "tire flat": {
+      "precision": 0.9,
+      "recall": 0.871,
+      "f1": 0.8852,
+      "support": 31,
+      "tp": 27,
+      "fp": 3,
+      "tn": 340,
+      "fn": 4,
+      "n": 374
+    }
+  },
+  "macro_f1": 0.8171,
+  "exact_match_accuracy": 0.6337,
+  "n_samples": 374,
+  "split": "test",
+  "threshold": 0.5,
+  "checkpoint": "/content/insurance-fraud-detection/models/cnn/cardd_cnn.pt",
+  "checkpoint_meta": {
+    "epoch": 12,
+    "val_macro_f1": 0.841,
+    "backbone": "resnet18",
+    "size": 224
+  },
+  "confusion_matrix_figures": [
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_dent.png",
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_scratch.png",
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_crack.png",
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_glass_shatter.png",
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_lamp_broken.png",
+    "/content/insurance-fraud-detection/reports/figures/cnn/cnn_confusion_tire_flat.png"
+  ]
+}

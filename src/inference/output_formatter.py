@@ -4,18 +4,14 @@ Contract (from PROJECT_HANDOFF.md):
     {"image": "car.jpg",
      "detections": [{"part": ...,
                      "damage_type": ...,
-                     "severity": ...,
                      "confidence": ...,
                      "bbox": [x1, y1, x2, y2]}]}
 
-Unknown values are returned as ``null`` (part/bbox) or ``"unknown"`` (severity),
-never guessed.
+Unknown part/bbox values are returned as ``null``; nothing is guessed.
 """
 from __future__ import annotations
 
 from pathlib import Path
-
-from src.severity.severity_labels import UNKNOWN, validate_severity
 
 
 def normalize_bbox(bbox) -> list[float] | None:
@@ -36,11 +32,6 @@ def format_detection(det: dict) -> dict:
     """Normalise one raw detector output into the public schema."""
     damage = det.get("damage_type") or det.get("category")
     part = det.get("part")
-    severity = det.get("severity", UNKNOWN)
-    try:
-        severity = validate_severity(severity)
-    except ValueError:
-        severity = UNKNOWN
     confidence = det.get("confidence")
     try:
         confidence = round(float(confidence), 4) if confidence is not None else None
@@ -48,8 +39,7 @@ def format_detection(det: dict) -> dict:
         confidence = None
     out = {
         "part": str(part) if part else None,
-        "damage_type": str(damage) if damage else "unknown",
-        "severity": severity,
+        "damage_type": str(damage) if damage else None,
         "confidence": confidence,
         "bbox": normalize_bbox(det.get("bbox")),
     }

@@ -6,15 +6,17 @@
 | Kelanemer  Marouane Khalil | Text processing and NLP |
 | Zanaz Ikram | Tabular data and Random Forest |
 
-## Current status (2026-11-23)
+## Current status (2026-11-24)
 
 | Area | Owner | Status |
 |---|---|---|
-| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; both YOLO detectors trained 100 epochs and evaluated on test (damage mAP50 0.709, parts mAP50 0.888); CNN still pending |
-| Text model | Kelanemer Khalil | Not started |
-| Vehicle image data + CNN | Abdelhak Mohamed | Data inspected on real files; YOLO/CNN code implemented; **models not trained locally** (GPU training recipe in `notebooks/04_image_training_colab.ipynb`) |
-| Text model | Kelanemer Khalil | tarined and completed the naive bayes model |
-| Tabular fraud model | Zanaz Ikram | Not started |
+| Vehicle image data + CNN | Abdelhak Mohamed | Completed on T4/Colab: YOLO damage mAP50 0.7091, part mAP50 0.8882, CNN test macro-F1 0.8171 |
+| Text model | Kelanemer Khalil | Naive Bayes trained; ROC-AUC 0.4451, PR-AUC 0.1011 (below random PR baseline 0.1069) |
+| Tabular fraud model | Zanaz Ikram | Random Forest trained; fraud precision 0.13 / F1 0.21 (test-reuse caveat in `README_TABULAR.md`) |
+
+All numbers come from measured Colab/Kaggle or notebook output. Training ran on a
+GPU, and all three image checkpoints are restored locally under `models/` (CNN,
+damage detector, part detector). Weights are git-ignored.
 
 The two image datasets are already present under `data/raw/vehicle_images/` and are
 **not** committed to Git. Verified facts, paths and known problems are documented in
@@ -86,10 +88,6 @@ insurance-fraud-detection/
 │   ├── inference/                    # ADDED - public analyze_image()
 │   │   ├── predict.py                 [Abdelhak Mohamed]
 │   │   └── output_formatter.py        [Abdelhak Mohamed]
-│   │
-│   ├── severity/                     # ADDED - explicit "unavailable" contract
-│   │   ├── severity_labels.py         [Abdelhak Mohamed]
-│   │   └── severity_classifier.py     [Abdelhak Mohamed]
 │   │
 │   ├── preprocessing/                # ADDED - torch-ready helpers
 │   │   ├── image_preprocessing.py     [Abdelhak Mohamed]
@@ -184,7 +182,7 @@ you’ll find the most important project files and a description of what each st
 - `src/utils/` — shared metrics and visualizations.
 - `scripts/` and `demo/` — connect and demonstrate the complete system.
 
-**Implementation status (2026-11-13)**
+**Implementation status (2026-11-24)**
 - **Datasets verified on real files** (not synthetic): CarDD 4000 images / 8740
   annotations; part/damage packages 1812 images / 24 851 polygons with 441 paired
   images. Full details: [`data/README.md`](data/README.md).
@@ -193,17 +191,19 @@ you’ll find the most important project files and a description of what each st
   association, CNN baseline (ResNet-18 multi-label), classification/detection metrics,
   output formatter and the public `analyze_image()` interface.
 - **Processed YOLO datasets built** in `data/processed/images/` (git-ignored).
-- **Both YOLO detectors trained and evaluated on test; CNN pending.** The laptop has
-  no NVIDIA GPU. On a Tesla T4 in Colab, the damage detector scored mAP50 0.7091 and
-  mAP50-95 0.5585 on the official CarDD test split
-  (`reports/results/detection_cardd_test.json`), and the part detector scored mAP50
-  0.8882 and mAP50-95 0.6548 on the Car Parts test split
-  (`reports/results/detection_car_parts_test.json`). Validation metrics are saved in
-  the matching `*_val.json` files. The CNN baseline is still pending. The reproducible
-  recipe is
-  [`notebooks/04_image_training_colab.ipynb`](notebooks/04_image_training_colab.ipynb).
-- **Severity is always `"unknown"`** because neither dataset contains severity labels.
-  Do not report severity accuracy.
+- **All image models trained and evaluated on test.** The laptop has no NVIDIA GPU;
+  training ran on a Tesla T4 in Colab. Damage detector: mAP50 0.7091 / mAP50-95
+  0.5585 on the CarDD test split (`reports/results/detection_cardd_test.json`).
+  Part detector: mAP50 0.8882 / mAP50-95 0.6548 on the Car Parts test split
+  (`reports/results/detection_car_parts_test.json`). CNN baseline: test macro-F1
+  0.8171 and exact-match 0.6337 on 374 images
+  (`reports/results/cnn_eval_test.json`). Validation metrics are in the matching
+  `*_val.json` files and `reports/results/cnn_history.json`. The reproducible recipe
+  is [`notebooks/04_image_training_colab.ipynb`](notebooks/04_image_training_colab.ipynb).
+- **Weights:** all three image checkpoints are restored locally:
+  `models/cnn/cardd_cnn.pt`, `models/damage_detection/yolo11n_cardd.pt` and
+  `models/part_detection/yolo11n_parts.pt`. All `*.pt` files are git-ignored, so
+  `analyze_image()` works locally without retraining.
 
 Quick start (CPU-only: inspection and tests):
 
@@ -284,4 +284,4 @@ Before implementing the models, verify that:
 - The image dataset contains labels suitable for the image task.
 - The text dataset actually contains claim descriptions or reports.
 - The tabular dataset contains a valid fraud target column.
--Do not claim to predict damage severity or analyze claim text unless the datasets contain the required labels or text.
+- Do not claim capabilities that the datasets do not support.

@@ -221,10 +221,6 @@
   "listed_in_annotations_but_missing_on_disk": [],
   "n_listed_in_annotations_but_missing_on_disk": 0,
   "n_on_disk_but_in_no_annotation_set": 0,
-  "severity_scan": {
-    "hits": [],
-    "verdict": "NO severity labels found in class names or annotation field names. This does not prove none exist elsewhere (e.g. a separate file) - treat severity as NOT available until verified."
-  },
   "pairing_scan": {
     "images_with_part_class": 0,
     "images_with_damage_class": 3099,

@@ -1,7 +1,7 @@
 """Classification metrics implemented with NumPy only (no scikit-learn needed).
 
 Used by the CNN baseline (multi-label damage classification) and by any future
-severity classifier.  Every metric is computed from arrays supplied by the
+multi-label classifier.  Every metric is computed from arrays supplied by the
 caller; this module never invents results.
 """
 from __future__ import annotations

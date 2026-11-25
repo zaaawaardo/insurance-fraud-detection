@@ -135,13 +135,13 @@ def test_output_formatter_contract():
     result = build_result("path/to/car.jpg", [
         {"category": "dent", "confidence": 0.81234, "bbox": [1, 2, 30, 40], "part": None},
         {"damage_type": "scratch", "confidence": 0.5, "bbox": [5, 5, 5, 5]},
-        {"damage_type": "crack", "confidence": 0.4, "bbox": None, "severity": "bogus"},
+        {"damage_type": "crack", "confidence": 0.4, "bbox": None},
     ])
     assert result["image"] == "car.jpg"
     assert [d["damage_type"] for d in result["detections"]] == ["dent", "scratch", "crack"]
     assert result["detections"][0]["confidence"] == 0.8123
     assert result["detections"][1]["bbox"] is None          # degenerate box rejected
-    assert result["detections"][2]["severity"] == "unknown"  # invalid -> unknown, never guessed
+    assert "severity" not in result["detections"][2]
     assert result["detections"][0]["part"] is None
 
 

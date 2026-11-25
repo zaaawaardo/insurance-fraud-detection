@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF — Vehicle Image Module
 
-_Last updated: 2026-11-13. Owner: Mohamed Abdelhak (image processing + CNN)._
+_Last updated: 2026-11-24. Owner: Mohamed Abdelhak (image processing + CNN)._
 
 This file replaces the old `image_detection/PROJECT_HANDOFF.md`. The standalone
 `image_detection/` folder was migrated into the root project layout so there is one
@@ -19,7 +19,6 @@ Given a photo of a damaged vehicle, return:
     {
       "part": "Front-door",
       "damage_type": "dent",
-      "severity": "unknown",
       "confidence": 0.83,
       "bbox": [120.0, 240.0, 410.0, 520.0]
     }
@@ -28,7 +27,7 @@ Given a photo of a damaged vehicle, return:
 ```
 
 * Multiple detections per image.
-* Unknown part → `null`; unknown severity → `"unknown"`; unknown bbox → `null`.
+* Unknown part/bbox values → `null`.
 * Scope: **only the image module**. Text (`src/text_model/`) and tabular
   (`src/fraud_model/`) belong to the other two students and must not be overwritten.
 * Public interface: `from src.inference.predict import analyze_image`.
@@ -37,11 +36,10 @@ Pipeline:
 
 | Task | Model | Status |
 |---|---|---|
-| A. Damage detection | YOLO11n on CarDD (6 classes) | code ready, **not trained** |
-| B. Part detection | YOLO11n on 21-class part package | code ready, **not trained** |
+| A. Damage detection | YOLO11n on CarDD (6 classes) | trained 100 epochs; test mAP50 0.7091 |
+| B. Part detection | YOLO11n on 21-class part package | trained 100 epochs; test mAP50 0.8882 |
 | C. Damage → part | containment overlap heuristic | implemented |
-| D. Severity | none | **blocked: no labels** |
-| E. CNN baseline | ResNet-18 multi-label on CarDD | code ready, **not trained** |
+| D. CNN baseline | ResNet-18 multi-label on CarDD | trained on T4; test macro-F1 0.8171 |
 
 ---
 
@@ -51,12 +49,11 @@ Pipeline:
   Iris Xe / 16 GB RAM machine with no NVIDIA GPU. Train on Google Colab or Kaggle.
 * **Do not invent datasets, annotations, results or metrics.** If a model is not
   trained, write "not measured".
-* **Do not claim severity prediction.** Neither dataset has severity labels.
 * **Preserve other members' work.** `src/text_model/` and `src/fraud_model/` are
   placeholders owned by others; do not replace them.
 * **No duplicated projects.** `image_detection/` was merged into the root tree
   (`src/data`, `src/detection`, `src/evaluation`, `src/inference`, `src/preprocessing`,
-  `src/severity`, `scripts`, `tests`, `notebooks`) and removed.
+  `scripts`, `tests`, `notebooks`) and removed.
 * **Symlink processed images by default** (`--copy` for a portable tree) to avoid
   duplicating ~9 GB of raw data.
 * **CarDD keeps its official split.** The part/damage packages use a shared
@@ -71,8 +68,10 @@ Verified locally:
 
 * Python 3.14.8, local `.venv` (git-ignored).
 * Installed for CPU work: numpy, pillow, matplotlib, pandas, pyyaml, pytest.
-* `python -m pytest -q` → **23 passed, 1 skipped**. The skip is the ResNet-18 test,
-  which requires torch/torchvision.
+* `python -m pytest -q tests/test_image_model.py tests/test_data_loading.py
+  tests/test_prediction_pipeline.py` → **22 passed, 1 skipped**. The skip is the
+  ResNet-18 test, which requires torch/torchvision. The full suite also collects
+  `tests/test_text_model.py`, which needs `joblib` (not installed locally).
 * Torch, torchvision, ultralytics and scikit-learn are **optional** and commented out
   in `requirements.txt`; install them on Colab/Kaggle only.
 
@@ -114,9 +113,6 @@ src/
 │   ├── damage_detector.py
 │   ├── part_detector.py
 │   └── associate.py
-├── severity/
-│   ├── severity_labels.py
-│   └── severity_classifier.py
 ├── evaluation/
 │   ├── classification_metrics.py
 │   ├── detection_metrics.py
@@ -146,7 +142,7 @@ Other relevant files:
 * `data/README.md` — dataset paths, verified counts, license notes, processed outputs.
 * `docs/architecture.md` — module architecture and integration contract.
 * `docs/cnn_documentation.md` — CNN implementation details.
-* `reports/results/cnn_results.md` — results file (currently "not trained").
+* `reports/results/cnn_results.md` — results file (CNN + detector metrics recorded).
 * `reports/results/metrics/*_inspection.{md,json}` — measured dataset reports.
 * `data/processed/images/` — generated YOLO datasets (git-ignored).
 
@@ -167,7 +163,6 @@ Raw data lives in `data/raw/vehicle_images/` and is **not committed**.
 | Classes | dent, scratch, crack, glass shatter, lamp broken, tire flat |
 | Split | train 2816 / val 810 / test 374 (official) |
 | Corrupted / duplicates | 0 / 0 |
-| Severity | none |
 
 ### Car Parts / Car Damages (Supervisely)
 
@@ -180,7 +175,6 @@ Raw data lives in `data/raw/vehicle_images/` and is **not committed**.
 | Damage classes | 8 |
 | Paired images | 441 byte-identical, kept in the same split |
 | Corrupted / near duplicates | 0 / 0 |
-| Severity | none |
 
 **Important:** the folder names are inverted. `Car parts dataset` contains **damage**
 classes; `Car damages dataset` contains **part** classes. The inspector prints a warning
@@ -201,7 +195,7 @@ Full reports:
 
 1. Migrated the standalone image module into the root layout; removed duplication.
 2. Generic annotation reader (COCO, Supervisely, LabelMe, VOC, CVAT, YOLO) with
-   mask-folder exclusion and severity-field/tag scanning.
+   mask-folder exclusion and extra-field/tag scanning.
 3. Dataset inspector run on the **real** datasets; reports and class-distribution
    figures generated.
 4. YOLO converter + leakage-safe splitter. Built:
@@ -214,30 +208,30 @@ Full reports:
    public `analyze_image()`, explicit error paths when weights are missing.
 6. CNN baseline: multi-label CarDD dataset, ResNet-18/small CNN, training loop with AMP
    + early stopping, evaluation with NumPy metrics, prediction.
-7. Severity modules with a strict "unavailable" contract (always `"unknown"`, training
-   raises a clear error).
-8. Tests: 23 passed, 1 skipped. Notebooks updated; new Colab training recipe added.
-9. Documentation: `README.md`, `data/README.md`, `docs/architecture.md`,
+7. Tests: 22 passed, 1 skipped (image/data/pipeline suite). Notebooks updated; new
+   Colab training recipe added.
+8. Documentation: `README.md`, `data/README.md`, `docs/architecture.md`,
    `docs/cnn_documentation.md`, `reports/results/cnn_results.md`, this file.
 
 ---
 
-## 7. What is NOT done
+## 7. Remaining gaps
 
-* **Both YOLO detectors trained and evaluated; CNN not trained.** The damage detector
-  completed 100 epochs on Colab (resumed across T4 GPU and CPU sessions) and its
-  checkpoint is `models/damage_detection/yolo11n_cardd.pt`. The part detector completed
-  100 epochs and its checkpoint is `models/part_detection/yolo11n_parts.pt`.
-* **Both detector test metrics measured.**
-  `reports/results/detection_cardd_test.json` contains the CarDD test metrics
-  (mAP50 0.7091, mAP50-95 0.5585, Tesla T4) and
-  `reports/results/detection_car_parts_test.json` contains the Car Parts test metrics
-  (mAP50 0.8882, mAP50-95 0.6548, Tesla T4). Validation metrics are in the matching
-  `*_val.json` files. Only the CNN is still marked "not measured" in
-  `reports/results/cnn_results.md`.
-* **No severity model or labels.**
+* **All image models are trained and evaluated on test.** The damage detector
+  (100 epochs, T4/CPU Colab sessions) scored mAP50 0.7091 / mAP50-95 0.5585 on the
+  CarDD test split; the part detector (100 epochs, T4) scored mAP50 0.8882 /
+  mAP50-95 0.6548 on the Car Parts test split. The CNN baseline stopped early at
+  epoch 17 (best epoch 12, val macro-F1 0.8410) and scored test macro-F1 0.8171 /
+  exact-match 0.6337 on 374 images. All numbers are in `reports/results/`.
+* **Weights are git-ignored but restored locally.** The CNN is at
+  `models/cnn/cardd_cnn.pt`, the damage detector at
+  `models/damage_detection/yolo11n_cardd.pt`, and the part detector at
+  `models/part_detection/yolo11n_parts.pt`. They came from the Colab/Drive artefacts;
+  `analyze_image()` can now run locally without retraining.
 * **No demo app / integration pipeline** (owned by the shared integration work).
-* **No text or tabular model** (other students).
+* **Text and tabular models were trained by the other students.** Their measured
+  metrics are in `reports/results/nlp_results.md` and `README_TABULAR.md`; they are
+  modest and are outside this image module's scope.
 
 ---
 
@@ -248,38 +242,33 @@ Full reports:
 | 1 Project setup | COMPLETED |
 | 2 Dataset exploration | COMPLETED on real data |
 | 3 Data preparation | COMPLETED (YOLO datasets built + validated) |
-| 4 Model implementation | BOTH YOLO DETECTORS TRAINED (100 epochs each); CNN pending |
-| 5 Evaluation | PARTIAL (both detector test + val metrics measured; CNN pending) |
-| 6 Inference interface | IMPLEMENTED; works once weights exist |
+| 4 Model implementation | COMPLETED (both YOLO detectors + ResNet-18 CNN trained on Colab T4) |
+| 5 Evaluation | COMPLETED for image models on test; text/tabular metrics recorded separately |
+| 6 Inference interface | IMPLEMENTED; all image weights restored locally |
 
 ---
 
 ## 9. Next steps
 
-1. **Train on Colab/Kaggle GPU.** Copy the Drive folders into local `/content` (or
-   Kaggle `/kaggle/working`), recreate symlinks to the local datasets, and run
-   `scripts/prepare_image_data.py` **without** `--copy`. Then train:
-   * YOLO11n damage detector on `data/processed/images/cardd/data.yaml`;
-   * YOLO11n part detector on `data/processed/images/car_parts/data.yaml`;
-   * ResNet-18 CNN baseline on CarDD.
-2. **Copy weights back.** Ultralytics saves runs under
-   `runs/detect/<project>/<name>/weights/`; copy `best.pt` from there into:
-   * `models/damage_detection/yolo11n_cardd.pt`
-   * `models/part_detection/yolo11n_parts.pt`
-   * `models/cnn/cardd_cnn.pt`
-3. **Evaluate on the test split** and write the measured JSON/Markdown into
-   `reports/results/`. Fill `reports/results/cnn_results.md` with real numbers only,
-   stating split, checkpoint, threshold and hardware.
+1. **Training is complete.** The reproducible GPU run is recorded in
+   `notebooks/04_image_training_colab.ipynb`: restore code/datasets from Drive,
+   recreate symlinks, run `scripts/prepare_image_data.py` **without** `--copy`, then
+   train the two YOLO detectors and the ResNet-18 CNN.
+2. **Weights are restored.** All three checkpoints are in `models/`:
+   `models/cnn/cardd_cnn.pt`, `models/damage_detection/yolo11n_cardd.pt` and
+   `models/part_detection/yolo11n_parts.pt`.
+3. **Results are recorded.** `reports/results/` contains the detector test/val JSONs,
+   `cnn_eval_test.json`, `cnn_history.json` and `cnn_results.md`. The six CNN
+   confusion figures are in `reports/figures/cnn/`. Never replace measured values
+   with expected ones.
 4. **Smoke-test inference** with a real photo:
    ```python
    from src.inference.predict import analyze_image
    print(analyze_image("path/to/car.jpg"))
    ```
    Verify the schema, bbox coordinates and confidence values.
-5. **Optional:** human-label a small severity subset using
-   `src/severity/severity_labels.py` before attempting a severity model. Do not guess.
-6. **Integration:** expose `analyze_image()` output to
-   `src/integration/feature_fusion.py` once the other models exist.
+5. **Integration:** expose `analyze_image()` output to
+   `src/integration/feature_fusion.py` now that all model outputs exist.
 
 ---
 
@@ -308,7 +297,7 @@ python -m src.inference.predict path/to/car.jpg
 1. Read this file, `data/README.md`, `docs/architecture.md` and
    `reports/results/cnn_results.md` before changing anything.
 2. Inspect existing files and trust verified outputs over assumptions.
-3. Do not retrain locally; do not fabricate metrics; do not claim severity support.
+3. Do not retrain locally; do not fabricate metrics or model capabilities.
 4. Keep `README.md` updated whenever behaviour, paths or status change.
 5. Preserve `src/text_model/` and `src/fraud_model/` (other owners).
 6. Continue from the first unfinished item in section 9.

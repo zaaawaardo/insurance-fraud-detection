@@ -4,8 +4,6 @@ Priority:
 1. YOLO11n damage detector (+ optional part detector + association);
 2. CNN damage-classification baseline if only its checkpoint exists;
 3. otherwise raise ``ModelsUnavailableError`` - never return invented output.
-
-Severity is always ``"unknown"`` because no severity labels/model exist.
 """
 from __future__ import annotations
 
@@ -36,7 +34,7 @@ def _detect_with_yolo(image_path: Path, damage_weights: Path | None, part_weight
         return None
     notes = [f"damage detector: {damage.weights}"]
     detections = [{"damage_type": d["category"], "confidence": d["confidence"], "bbox": d["bbox"],
-                   "part": None, "severity": "unknown"} for d in raw]
+                   "part": None} for d in raw]
 
     part = PartDetector(part_weights, device=device)
     if part.is_available():
@@ -57,7 +55,7 @@ def _detect_with_cnn(image_path: Path, conf: float) -> tuple[list[dict], list[st
     from src.image_model.predict import predict_image
     result = predict_image(image_path, checkpoint=config.CNN_CHECKPOINT, threshold=conf)
     detections = [{"damage_type": d["damage_type"], "confidence": d["confidence"], "bbox": None,
-                   "part": None, "severity": "unknown"} for d in result["detections"]]
+                   "part": None} for d in result["detections"]]
     notes = [f"CNN classification fallback: {config.CNN_CHECKPOINT}",
              "classification only: no bbox, no part"]
     return detections, notes
@@ -86,7 +84,6 @@ def analyze_image(image_path: str | Path, damage_weights: Path | None = None,
             "This project does not train models locally.")
 
     detections, notes = result
-    notes.append("severity is 'unknown': no severity labels exist in the datasets")
     return build_result(image_path, detections, source=source, notes=notes)
 
 

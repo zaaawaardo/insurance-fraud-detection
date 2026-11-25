@@ -1,13 +1,14 @@
 # Image Model Results (CNN baseline + YOLO11n detectors)
 
-_Owner: Mohamed Abdelhak. Last updated: 2026-11-23._
+_Owner: Mohamed Abdelhak. Last updated: 2026-11-24._
 
-> ## Status: BOTH DETECTORS EVALUATED ON TEST; CNN PENDING
+> ## Status: CNN + BOTH DETECTORS EVALUATED ON TEST
 >
 > Both YOLO11n detectors were trained for 100 epochs and evaluated on their official
-> test splits. Validation metrics are also recorded. The CNN baseline is the only
-> model still pending. Nothing on the local laptop was trained. All model numbers
-> come from real Colab output; no values are invented.
+> test splits, and the ResNet-18 CNN baseline was trained on T4 and evaluated once
+> on the CarDD test split. Validation metrics are also recorded where measured.
+> Nothing on the local laptop was trained. All model numbers come from real
+> Colab/Kaggle output; no values are invented.
 
 ---
 
@@ -43,7 +44,6 @@ Source: `reports/results/metrics/*_inspection.{md,json}` and
 | Part polygons | 15767 (21 classes) |
 | Damage polygons | 9084 (8 classes) |
 | Images in both packages | 441 (kept in the same split) |
-| Severity labels | none |
 
 Processed split sizes:
 
@@ -59,15 +59,33 @@ Processed split sizes:
 
 ### 2.1 CNN baseline (ResNet-18, multi-label, CarDD)
 
-| Metric | Value |
-|---|---|
-| Macro-F1 | **not measured** |
-| Exact-match accuracy | **not measured** |
-| Per-class precision/recall/F1 | **not measured** |
-| Checkpoint | **none** (`models/cnn/cardd_cnn.pt` does not exist) |
+Trained from ImageNet-pretrained ResNet-18 on the CarDD train split, batch 32,
+AdamW `lr=3e-4`, cosine schedule, AMP on Tesla T4. Configured for 20 epochs;
+early stopping fired at epoch 17 because validation macro-F1 did not improve for
+5 epochs. The best checkpoint is from epoch 12. Full measured output:
+[`cnn_eval_test.json`](cnn_eval_test.json); training history was written by the
+Colab run to [`cnn_history.json`](cnn_history.json).
 
-The architecture, training loop and evaluation code are implemented and unit-tested
-(`docs/cnn_documentation.md`). They produce metrics only when run on a GPU.
+**Test split** (374 images, threshold 0.5), checkpoint
+`/content/insurance-fraud-detection/models/cnn/cardd_cnn.pt`, Tesla T4:
+
+| Metric | Value |
+|---|---:|
+| Macro-F1 | **0.8171** |
+| Exact-match accuracy | **0.6337** |
+| Samples | 374 |
+
+| Class | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| dent | 0.8208 | 0.9045 | 0.8606 | 157 |
+| scratch | 0.8191 | 0.8907 | 0.8534 | 183 |
+| crack | 0.6667 | 0.625 | 0.6452 | 48 |
+| glass shatter | 0.9571 | 0.9437 | 0.9504 | 71 |
+| lamp broken | 0.7077 | 0.7077 | 0.7077 | 65 |
+| tire flat | 0.9 | 0.871 | 0.8852 | 31 |
+
+Best validation macro-F1: **0.8410** (epoch 12). The architecture, training
+loop and evaluation code are documented in `docs/cnn_documentation.md`.
 
 ### 2.2 YOLO11n damage detector (CarDD)
 
@@ -200,12 +218,6 @@ per image.
 Inference speed on T4: 2.8 ms preprocess, 8.4 ms inference, 6.4 ms postprocess
 per image.
 
-### 2.4 Severity classification
-
-**Not applicable.** Neither dataset contains severity labels (no class, field or tag).
-The inference output therefore always contains `"severity": "unknown"`.
-Do not report severity accuracy.
-
 ---
 
 ## 3. How to produce the real results
@@ -235,8 +247,8 @@ PartDetector().train("data/processed/images/car_parts/data.yaml",
                      epochs=100, imgsz=640, batch=16, name="part_detection")
 PY
 
-# 4) CNN baseline
-python -m src.image_model.train --epochs 20 --batch-size 32 --backbone resnet18 --pretrained
+# 4) CNN baseline (best checkpoint selected by validation macro-F1; early stopping patience=5)
+python -m src.image_model.train --epochs 20 --batch-size 32 --workers 2 --backbone resnet18 --pretrained --device cuda
 python -m src.image_model.evaluate --split test
 
 # 5) detector evaluation on the test split
@@ -272,9 +284,8 @@ Then `src.inference.predict.analyze_image()` works locally without retraining.
 
 * **Detectors:** per-class precision, recall, AP@0.5, mAP@0.5, mAP@0.75 on the test
   split; inference time with the hardware stated.
-* **CNN:** per-class precision/recall/F1, macro-F1, exact-match accuracy; threshold
-  selected on validation, then applied once to test.
-* **Severity:** not evaluated (no labels).
+* **CNN:** per-class precision/recall/F1, macro-F1, exact-match accuracy; fixed
+  threshold 0.5 applied once to test (no threshold tuning was performed).
 * Every table must state the split, checkpoint path, threshold and hardware.
 
 ---
@@ -283,6 +294,12 @@ Then `src.inference.predict.analyze_image()` works locally without retraining.
 
 * The CNN is a **classification baseline**: it cannot localise damage and is not the
   primary pipeline.
+* The CNN run stopped early at epoch 17: best validation macro-F1 was 0.8410 at
+  epoch 12 and did not improve for 5 subsequent epochs.
+* All three image checkpoints are restored locally (git-ignored):
+  `models/cnn/cardd_cnn.pt`, `models/damage_detection/yolo11n_cardd.pt` and
+  `models/part_detection/yolo11n_parts.pt`. The six CNN confusion figures are in
+  `reports/figures/cnn/`.
 * Part association is a geometric containment heuristic, not a learned model; report
   its overlap score when discussing part accuracy.
 * CarDD and the extra damage package use different class names, so their metrics are

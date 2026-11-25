@@ -36,7 +36,7 @@ def test_association():
 def test_analyze_image_with_fake_detector(monkeypatch, image):
     def fake(image_path, damage_weights, part_weights, conf, iou, device):
         return ([{"damage_type": "dent", "confidence": 0.77, "bbox": [1, 2, 30, 40],
-                  "part": "Front-door", "severity": "unknown"}],
+                  "part": "Front-door"}],
                 ["fake detector"])
 
     monkeypatch.setattr(predict_module, "_detect_with_yolo", fake)
@@ -44,9 +44,9 @@ def test_analyze_image_with_fake_detector(monkeypatch, image):
     assert result["image"] == "car.jpg"
     assert result["n_detections"] == 1
     detection = result["detections"][0]
-    assert set(detection) >= {"part", "damage_type", "severity", "confidence", "bbox"}
+    assert set(detection) >= {"part", "damage_type", "confidence", "bbox"}
+    assert "severity" not in detection
     assert detection["damage_type"] == "dent"
-    assert detection["severity"] == "unknown"
     assert result["notes"]
 
 

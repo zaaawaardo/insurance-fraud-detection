@@ -125,26 +125,6 @@ CarDD_COCO/
 - On disk but in no annotation set: 0
 - Unrecognised files: []
 
-## Severity labels
-NO severity labels found in class names or annotation field names. This does not prove none exist elsewhere (e.g. a separate file) - treat severity as NOT available until verified.
-[]
-
-### Verification audit (2026-11-23)
-
-Re-checked the raw files directly:
-
-* `instances_{train,val,test}2017.json`: categories are only `dent, scratch, crack,
-  glass shatter, lamp broken, tire flat`. Annotation keys are
-  `area, attributes, bbox, category_id, id, image_id, iscrowd, segmentation`; the only
-  `attributes` value across all 8740 annotations is `{"occluded": false}`.
-* `image_info.xlsx`: columns are `id, file_name, width, height, file_size (KB),
-  #instances, #categories, shooting angle, complete or partial, color`. All 4031
-  cell strings were scanned for severity words — zero matches. (`minor`/`major`
-  appear only in Excel font-scheme metadata, not in cell data.)
-* No filename in the dataset contains a severity word.
-
-Conclusion: severity is genuinely unlabelled. Severity output stays `"unknown"`.
-
 ## Part/damage pairing
 {
   "images_with_part_class": 0,

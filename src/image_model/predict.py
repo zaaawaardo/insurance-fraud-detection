@@ -3,7 +3,7 @@
 This is a *classification* baseline: it lists damage types and confidences but
 cannot localise them (bbox stays ``None``) and cannot identify the car part
 (part stays ``None``).  The detection pipeline in ``src/detection`` is the
-primary path for part + location + severity-aware output.
+primary path for part + location output.
 """
 from __future__ import annotations
 
@@ -44,7 +44,6 @@ def predict_image(image_path: Path, checkpoint: Path = config.CNN_CHECKPOINT,
         "source": "cnn_classifier",
         "detections": detections,
         "part": None,
-        "severity": "unknown",
         "bbox": None,
-        "note": "CNN classification has no localisation; bbox/part/severity are unknown.",
+        "note": "CNN classification has no localisation; bbox/part are not available.",
     }

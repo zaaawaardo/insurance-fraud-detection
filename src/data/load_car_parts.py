@@ -1,7 +1,7 @@
 """Car Parts and Car Damages loader (Phase 2: inspection only).
 
 Key question this answers: do any images carry BOTH part and damage annotations?
-See report['pairing_scan'] and report['severity_scan'].
+See report['pairing_scan'].
 """
 from pathlib import Path
 

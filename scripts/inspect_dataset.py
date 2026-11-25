@@ -51,7 +51,6 @@ def main():
     for st in rep["annotation_sets"]:
         print(f"  - {st['source']} [{st['format']}]: {st['n_annotations']} annotations, {len(st['annotations_per_class'])} classes")
     print(f"Unrecognised files: {len(rep['unrecognised_files'])}")
-    print(f"Severity: {rep['severity_scan']['verdict']}")
     print(f"Pairing: {rep['pairing_scan']['images_with_both_part_and_damage']} images with both part+damage classes (name-hint based)")
     print(f"\nFull report: {config.METRICS_DIR / (a.dataset + '_inspection.md')}")
 

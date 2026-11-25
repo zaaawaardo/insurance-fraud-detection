@@ -1,15 +1,16 @@
 # CNN Baseline — Multi-Label Car Damage Classification
 
-_Owner: Mohamed Abdelhak. Last updated: 2026-11-13._
+_Owner: Mohamed Abdelhak. Last updated: 2026-11-24._
 
 This document explains the CNN part of the image module. The **primary** pipeline is
 YOLO11n object detection (`src/detection/`); the CNN is the baseline required by the
 root README and a fallback when only a classification checkpoint exists.
 
-> **Status: implemented, not trained locally.** No weights or measured metrics exist in
-> the repository. Training runs on Google Colab / Kaggle (free GPU) with
-> `notebooks/04_image_training_colab.ipynb`. Do not write expected numbers into
-> `reports/results/cnn_results.md` — only measured ones.
+> **Status: trained and evaluated on a Tesla T4 in Colab.** The best checkpoint is
+> restored at `models/cnn/cardd_cnn.pt`; measured test metrics are in
+> `reports/results/cnn_eval_test.json` and `reports/results/cnn_results.md`.
+> Training/evaluation runs on Google Colab / Kaggle via
+> `notebooks/04_image_training_colab.ipynb`. Only measured numbers are recorded.
 
 ---
 
@@ -136,8 +137,15 @@ Run on a GPU machine:
 
 ```bash
 python -m src.image_model.train \
-  --epochs 20 --batch-size 32 --backbone resnet18 --pretrained
+  --epochs 20 --batch-size 32 --workers 2 --backbone resnet18 --pretrained --device cuda
 ```
+
+### 5.1 Measured run (2026-11-24, Tesla T4)
+
+ImageNet-pretrained ResNet-18, batch 32, AMP, seed 42. Configured for 20 epochs with
+early stopping (`patience=5`); the run stopped at epoch 17 and kept the epoch-12
+checkpoint (best validation macro-F1 **0.8410**). Total training time was
+**1163.83 s (~19.4 min)**. Full per-epoch history is in `reports/results/cnn_history.json`.
 
 ---
 
@@ -151,7 +159,8 @@ python -m src.image_model.evaluate --split test
 ```
 
 It writes `reports/results/cnn_eval_test.json` and, for each class, a 2×2
-confusion-matrix figure under `reports/figures/cnn/`.
+confusion-matrix figure under `reports/figures/cnn/`. The figures were generated in
+Colab; copy that directory separately if the PNGs are needed locally.
 
 Metrics (`src/evaluation/classification_metrics.py`, NumPy only):
 
@@ -159,7 +168,8 @@ Metrics (`src/evaluation/classification_metrics.py`, NumPy only):
 * macro-F1 over the 6 classes;
 * exact-match accuracy (all 6 labels correct);
 * `best_threshold()` can select a global threshold on validation data
-  (`0.1 … 0.7`) by macro-F1, avoiding test-set tuning.
+  (`0.1 … 0.7`) by macro-F1, avoiding test-set tuning. The recorded run used the
+  default fixed threshold **0.5**; no threshold tuning was performed.
 
 Because classes are imbalanced (scratch 3595 vs tire flat 319 annotations), macro-F1
 and per-class recall matter more than plain accuracy.
@@ -176,15 +186,14 @@ and per-class recall matter more than plain accuracy.
   "source": "cnn_classifier",
   "detections": [{"damage_type": "dent", "confidence": 0.81}],
   "part": null,
-  "severity": "unknown",
   "bbox": null,
-  "note": "CNN classification has no localisation; bbox/part/severity are unknown."
+  "note": "CNN classification has no localisation; bbox/part are not available."
 }
 ```
 
 `src/inference/predict.py` uses this automatically only when no YOLO weights exist.
 The public output formatter then maps it into the standard detection schema with
-`bbox: null`, `part: null`, `severity: "unknown"`.
+`bbox: null` and `part: null`.
 
 ---
 
@@ -196,7 +205,6 @@ The public output formatter then maps it into the standard detection schema with
 | Bounding box | yes | **no** |
 | Car part | yes (second detector) | **no** |
 | Multiple instances | yes | only a set of present classes |
-| Severity | no (no labels) | no (no labels) |
 
 The CNN is still useful: it is simple, fast, and gives a clean multi-label benchmark.
 It is also the only option if the team cannot train the detectors in time.
@@ -208,11 +216,13 @@ It is also the only option if the team cannot train the detectors in time.
 1. Open `notebooks/04_image_training_colab.ipynb`.
 2. Select a GPU runtime.
 3. Mount Drive and point `CARDD` / `PARTS` at the raw datasets.
-4. Run `scripts/prepare_image_data.py --copy`.
+4. Run `scripts/prepare_image_data.py` (no `--copy` when the datasets are symlinked
+   into local `/content`).
 5. Train the detector(s) and/or the CNN.
 6. Evaluate on the test split.
-7. Copy the measured JSON/Markdown artefacts back into `reports/results/` and update
-   `reports/results/cnn_results.md` with the real numbers.
+7. Copy the measured JSON/Markdown artefacts back into `reports/results/` (and the
+   PNGs into `reports/figures/cnn/`), then update `reports/results/cnn_results.md`
+   with the real numbers.
 
 Approximate Colab runtime depends on the free GPU assigned; record the actual
 hardware and duration with the results.
@@ -227,5 +237,6 @@ hardware and duration with the results.
   vector as one dent and one scratch.
 * CarDD images vary in resolution; plain resize can distort thin damage such as
   cracks. Letterboxing is used by the detector path instead.
-* No severity supervision, so no severity head is trained.
-* No test-set numbers are available until the notebook is run on a GPU.
+* Test-set numbers are now recorded from the Colab run.
+* All image checkpoints are restored locally but git-ignored; a fresh clone needs the
+  Drive artefacts to recreate them.

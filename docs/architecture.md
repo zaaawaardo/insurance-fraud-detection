@@ -13,7 +13,7 @@ the other team members and are **not** described as implemented here.
 The full project combines three signals:
 
 ```text
-vehicle photo ──► image module ──► damage detections (part, damage_type, severity, bbox, confidence)
+vehicle photo ──► image module ──► damage detections (part, damage_type, bbox, confidence)
 claim text    ──► text model   ──► text risk signal
 claim table   ──► fraud model  ──► tabular fraud probability
                           │
@@ -46,17 +46,15 @@ Result contract:
     {
       "part": "Front-door",
       "damage_type": "dent",
-      "severity": "unknown",
       "confidence": 0.83,
       "bbox": [120.0, 240.0, 410.0, 520.0]
     }
   ],
-  "notes": ["severity is 'unknown': no severity labels exist in the datasets"]
+  "notes": []
 }
 ```
 
-Unknown values are **never guessed**: `part` and `bbox` may be `null`, and
-`severity` is `"unknown"` until labelled data and a trained model exist.
+Unknown values are **never guessed**: `part` and `bbox` may be `null`.
 
 ---
 
@@ -85,9 +83,6 @@ src/
 │   ├── damage_detector.py        # YOLO11n wrapper (damage)
 │   ├── part_detector.py          # YOLO11n wrapper (parts)
 │   └── associate.py              # damage → part association by containment
-├── severity/
-│   ├── severity_labels.py        # label contract + proposed protocol
-│   └── severity_classifier.py    # explicit "unavailable" implementation
 ├── evaluation/
 │   ├── classification_metrics.py # NumPy multi-label metrics
 │   ├── detection_metrics.py      # IoU matching, AP, mAP@0.5 / 0.75
@@ -115,7 +110,6 @@ raw dataset root
             ├─ image quality (corrupt, exact/near duplicates, sizes)
             ├─ per-class counts, imbalance, bbox statistics
             ├─ role inference (part vs damage, from class names)
-            ├─ severity scan (class names, extra fields, tags)
             ├─ part/damage pairing scan
             └─ documented-vs-measured comparison
             │
@@ -174,7 +168,7 @@ image file
    │
    ▼
 output_formatter.build_result()
-   │  clamp/validate bbox, validate severity, round confidence, sort
+   │  clamp/validate bbox, round confidence, sort
    ▼
 public JSON result
 ```
@@ -189,7 +183,6 @@ public JSON result
 | Part detection | **YOLO11n** | Same toolchain, small 998-image dataset |
 | Damage → part | Overlap heuristic (containment) | No joint part+damage labels; transparent and reports an overlap score |
 | CNN baseline | **ResNet-18** multi-label | Required by the root README; compares classification against detection |
-| Severity | Not trained | No severity labels exist in either dataset |
 
 Details of the CNN baseline are in `docs/cnn_documentation.md`.
 
@@ -206,8 +199,8 @@ Details of the CNN baseline are in `docs/cnn_documentation.md`.
    inverted; the inspection report explicitly warns about the mismatch.
 4. **Leakage-safe splits.** Exact duplicate and paired images are grouped by canonical
    file name so the same photo never appears in two splits.
-5. **Never fabricate results.** No weights → explicit error. No severity labels →
-   `"unknown"`. No training run → no metrics in the reports.
+5. **Never fabricate results.** No weights → explicit error; no training run → no
+   metrics in the reports.
 6. **CPU-first tooling.** Data inspection and tests need only NumPy, Pillow,
    matplotlib, pandas, PyYAML and pytest. Torch/Ultralytics are optional and only
    required for training or inference with weights.
@@ -222,8 +215,7 @@ Details of the CNN baseline are in `docs/cnn_documentation.md`.
   computed from the test split by `src/evaluation/detection_metrics.py` (or by
   Ultralytics `model.val`).
 * **CNN baseline:** per-class precision/recall/F1, macro-F1, exact-match accuracy,
-  threshold chosen on validation only.
-* **Severity:** not evaluated — no ground truth.
+  fixed threshold 0.5 (no tuning was performed).
 * **Inference time:** measured on the machine that runs the demo; hardware must be
   stated with the number.
 
@@ -239,13 +231,11 @@ The integration layer may rely on:
 * `analyze_image(path)` returning the schema above;
 * `detections` sorted by descending confidence;
 * `bbox` in original-image pixel coordinates `[x1, y1, x2, y2]`, or `null`;
-* `severity` always one of `"minor" | "moderate" | "severe" | "unknown"`
-  (currently always `"unknown"`);
 * explicit exceptions (`ModelsUnavailableError`, `DetectorUnavailableError`,
-  `SeverityUnavailableError`, `FileNotFoundError`) instead of placeholder results.
+  `FileNotFoundError`) instead of placeholder results.
 
-It must **not** assume that `part` is present, that severity is available, or that a
-model was trained on the local machine.
+It must **not** assume that `part` is present. All image checkpoints are restored
+locally, but they are git-ignored and will not be present in a fresh clone.
 
 ---
 
@@ -255,6 +245,6 @@ model was trained on the local machine.
 * The extra damage package uses different class names from CarDD, so the two damage
   datasets are kept separate rather than merged.
 * Two degenerate line-shaped polygons are skipped when writing YOLO labels.
-* No severity labels, no vehicle identity, no repair-cost labels.
+* No vehicle identity or repair-cost labels.
 * CNN baseline cannot localise damage and is only a fallback/benchmark.
-* Real metrics are unavailable until the Colab/Kaggle notebook is run.
+* CNN and detector metrics are now recorded from the Colab run.

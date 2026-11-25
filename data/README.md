@@ -77,7 +77,6 @@ These numbers come from `reports/results/metrics/*_inspection.{md,json}`.
 | Corrupted images | 0 |
 | Exact / near duplicates | 0 / 0 |
 | Image sizes | width 562–1000 (median 1000), height 333–1000 (median 667) |
-| Severity labels | **none found** |
 
 Per-class annotation totals:
 
@@ -105,7 +104,6 @@ The official CarDD split is preserved; no re-splitting is done for CarDD.
 | Corrupted images | 0 |
 | Near duplicates | 0 |
 | Image sizes | width 487–1122 (median 714.5), height 280–690 (median 479) |
-| Severity labels | **none found** |
 
 Part classes (15 767 polygons):
 
@@ -125,8 +123,6 @@ Notes:
   train/val/test split (see `data/processed/images/paired_images.json`).
 * 2 degenerate annotations in the damage package were drawn as lines (zero area) and
   are skipped when converting to YOLO; this is why 9084 polygons become 9082 boxes.
-* There is no severity annotation of any kind (no class, field, or tag). Severity is
-  therefore returned as `"unknown"` by the inference code.
 
 ---
 
@@ -193,13 +189,13 @@ Paired part+damage images kept in the same split: 441
 
 ## 4. What is **not** available
 
-* **No severity labels.** Do not report severity accuracy. The output field is always
-  `"unknown"`. See `src/severity/severity_labels.py` for a proposed human-labelling
-  protocol if the team decides to create a reviewed subset.
 * **No vehicle identity / claim id** in either dataset, so the split cannot be grouped
   by vehicle beyond the exact-duplicate pairing described above.
-* **No trained model weights** in the repository. Training runs on Google Colab or
-  Kaggle (see `notebooks/04_image_training_colab.ipynb`).
+* **No trained weights are committed.** Training ran on Google Colab / Kaggle
+  (see `notebooks/04_image_training_colab.ipynb`). All three image checkpoints are
+  restored locally under `models/`: `cnn/cardd_cnn.pt`,
+  `damage_detection/yolo11n_cardd.pt` and `part_detection/yolo11n_parts.pt`.
+  All `*.pt` files are git-ignored.
 
 ---
 
