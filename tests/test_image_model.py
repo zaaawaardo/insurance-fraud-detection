@@ -3,6 +3,7 @@
 All fixtures are tiny synthetic files in ``tmp_path``. They are not datasets
 and produce no project results.
 """
+import csv
 import json
 import sys
 from pathlib import Path
@@ -149,6 +150,23 @@ def test_normalize_bbox():
     assert normalize_bbox([1, 2, 3, 4]) == [1.0, 2.0, 3.0, 4.0]
     assert normalize_bbox([3, 2, 1, 4]) is None
     assert normalize_bbox(None) is None
+
+
+def test_prediction_csv_export(tmp_path):
+    from src.image_model.evaluate import write_predictions_csv
+
+    samples = [{"image": tmp_path / "a.jpg"}, {"image": tmp_path / "b.jpg"}]
+    y_true = [[1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0]]
+    y_score = [[0.9, 0.1, 0.2, 0.0, 0.0, 0.0], [0.1, 0.0, 0.7, 0.0, 0.0, 0.0]]
+    out = write_predictions_csv(samples, y_score, y_true, tmp_path / "preds.csv", threshold=0.5)
+    rows = list(csv.DictReader(out.open()))
+    assert len(rows) == 2
+    assert rows[0]["image_id"] == "a.jpg"
+    assert rows[0]["true_damage_types"] == "dent"
+    assert rows[0]["predicted_damage_types"] == "dent"
+    assert rows[0]["exact_match"] == "1"
+    assert rows[1]["predicted_damage_types"] == "crack"
+    assert float(rows[1]["crack_score"]) == 0.7
 
 
 def test_model_build_if_torch_available():

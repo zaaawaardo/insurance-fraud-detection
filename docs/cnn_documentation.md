@@ -155,12 +155,14 @@ checkpoint (best validation macro-F1 **0.8410**). Total training time was
 split (`val` or `test`):
 
 ```bash
-python -m src.image_model.evaluate --split test
+python -m src.image_model.evaluate --split test \
+  --predictions-csv reports/results/cnn_test_predictions.csv
 ```
 
-It writes `reports/results/cnn_eval_test.json` and, for each class, a 2×2
-confusion-matrix figure under `reports/figures/cnn/`. The figures were generated in
-Colab; copy that directory separately if the PNGs are needed locally.
+It writes `reports/results/cnn_eval_test.json`, an optional per-image CSV with
+`image_id`, true/predicted damage types and per-class scores, and, for each class, a
+2×2 confusion-matrix figure under `reports/figures/cnn/`. The figures were generated
+in Colab; copy that directory separately if the PNGs are needed locally.
 
 Metrics (`src/evaluation/classification_metrics.py`, NumPy only):
 

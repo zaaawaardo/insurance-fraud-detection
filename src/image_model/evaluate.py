@@ -7,6 +7,7 @@ raises a clear error instead of printing fake numbers.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -38,10 +39,39 @@ def _plot_confusion(report: dict, out_dir: Path) -> list[Path]:
     return paths
 
 
+def write_predictions_csv(samples: list, y_score, y_true, out_path: Path,
+                          threshold: float = 0.5) -> Path:
+    """Export one row per test image: image id, true/predicted damage types and scores."""
+    classes = list(config.CARDD_CLASSES)
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    header = ["image_id", "true_damage_types", "predicted_damage_types", "exact_match"]
+    for name in classes:
+        key = name.replace(" ", "_")
+        header += [f"{key}_true", f"{key}_score"]
+    with out_path.open("w", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(header)
+        for i, sample in enumerate(samples):
+            true = [int(float(v) > 0.5) for v in y_true[i]]
+            pred = [int(float(v) >= threshold) for v in y_score[i]]
+            row = [
+                Path(sample["image"]).name,
+                ";".join(c for c, t in zip(classes, true) if t) or "none",
+                ";".join(c for c, p in zip(classes, pred) if p) or "none",
+                int(true == pred),
+            ]
+            for t, score in zip(true, y_score[i]):
+                row += [t, round(float(score), 4)]
+            writer.writerow(row)
+    return out_path
+
+
 def evaluate_checkpoint(checkpoint: Path = config.CNN_CHECKPOINT, split: str = "test",
                         batch_size: int = 32, size: int = 224, backbone: str = "resnet18",
                         threshold: float = 0.5, device: str | None = None,
-                        make_figures: bool = True) -> dict:
+                        make_figures: bool = True,
+                        predictions_csv: Path | None = None) -> dict:
     try:
         import numpy as np
         import torch
@@ -71,6 +101,9 @@ def evaluate_checkpoint(checkpoint: Path = config.CNN_CHECKPOINT, split: str = "
     report = multilabel_report(y_true, (y_score >= threshold).astype(int), config.CARDD_CLASSES)
     report.update({"split": split, "threshold": threshold, "checkpoint": str(checkpoint),
                    "checkpoint_meta": payload.get("meta", {})})
+    if predictions_csv is not None:
+        p = write_predictions_csv(samples, y_score, y_true, predictions_csv, threshold)
+        print(f"Per-image predictions: {p}")
 
     out_dir = config.RESULTS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -110,9 +143,12 @@ def main() -> None:
     ap.add_argument("--backbone", choices=["resnet18", "small"], default="resnet18")
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--no-figures", action="store_true")
+    ap.add_argument("--predictions-csv", type=Path, default=None,
+                    help="write one row per test image with image id, true/predicted classes and scores")
     a = ap.parse_args()
     report = evaluate_checkpoint(a.checkpoint, a.split, a.batch_size, a.size, a.backbone,
-                                 a.threshold, make_figures=not a.no_figures)
+                                 a.threshold, make_figures=not a.no_figures,
+                                 predictions_csv=a.predictions_csv)
     print(render_markdown(report))
 
 

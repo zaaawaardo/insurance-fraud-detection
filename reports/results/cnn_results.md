@@ -1,6 +1,6 @@
 # Image Model Results (CNN baseline + YOLO11n detectors)
 
-_Owner: Mohamed Abdelhak. Last updated: 2026-11-24._
+_Owner: Mohamed Abdelhak. Last updated: 2026-11-27._
 
 > ## Status: CNN + BOTH DETECTORS EVALUATED ON TEST
 >
@@ -64,8 +64,10 @@ AdamW `lr=3e-4`, cosine schedule, AMP on Tesla T4. Configured for 20 epochs;
 early stopping fired at epoch 17 because validation macro-F1 did not improve for
 5 epochs. The best checkpoint is from epoch 12. Full measured output:
 [`cnn_eval_test.json`](cnn_eval_test.json); the same per-class table is exported to
-[`cnn_eval_test.csv`](cnn_eval_test.csv). Training history was written by the Colab
-run to [`cnn_history.json`](cnn_history.json).
+[`cnn_eval_test.csv`](cnn_eval_test.csv). Per-image test predictions (one row per
+image with its image id, true/predicted damage types and per-class scores) are in
+[`cnn_test_predictions.csv`](cnn_test_predictions.csv). Training history was written
+by the Colab run to [`cnn_history.json`](cnn_history.json).
 
 **Test split** (374 images, threshold 0.5), checkpoint
 `/content/insurance-fraud-detection/models/cnn/cardd_cnn.pt`, Tesla T4:
