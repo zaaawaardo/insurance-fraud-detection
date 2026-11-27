@@ -63,8 +63,9 @@ Trained from ImageNet-pretrained ResNet-18 on the CarDD train split, batch 32,
 AdamW `lr=3e-4`, cosine schedule, AMP on Tesla T4. Configured for 20 epochs;
 early stopping fired at epoch 17 because validation macro-F1 did not improve for
 5 epochs. The best checkpoint is from epoch 12. Full measured output:
-[`cnn_eval_test.json`](cnn_eval_test.json); training history was written by the
-Colab run to [`cnn_history.json`](cnn_history.json).
+[`cnn_eval_test.json`](cnn_eval_test.json); the same per-class table is exported to
+[`cnn_eval_test.csv`](cnn_eval_test.csv). Training history was written by the Colab
+run to [`cnn_history.json`](cnn_history.json).
 
 **Test split** (374 images, threshold 0.5), checkpoint
 `/content/insurance-fraud-detection/models/cnn/cardd_cnn.pt`, Tesla T4:
