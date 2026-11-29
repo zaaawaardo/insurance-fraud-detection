@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "python_executable": "C:\\Users\\Pc\\Desktop\\dm\\.venv\\Scripts\\python.exe",
+    "python_version": "3.14.7",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "hashes": {
+    "data_csv": "8b6aa59764ef4f8b058598d3e8f325ef3623f52f4b1cd4ef946baebb5ccfa9a6",
+    "split_manifest": "14bedefd9ee28405d3e92082229d5c13446db0776eb3e6fb43fd4fc95180758d",
+    "search_summary": "bc1bfbd488783c545c37bca83a8a3bba2726474301b566df38562589c25e0e47",
+    "cv_comparison": "51b7ea078c0b7c20d79cdeb74cad5d6e4d31617b80ae1bd943a4e433463cd01f",
+    "cv_fold_predictions": "0f5c4b26604b3b1a4493e339d75b005814d92cae2848946e29fbece500401d3c",
+    "saved_candidate_pipeline": "3d73c178f922727a70f61c565a46f4821e39974ca38c89cd8fae80f04277b820",
+    "saved_candidate_preprocessor": "4ee0a6e6a723844eb6a94cee2467f6bb9ee32ce520044c7c2e63648d6c0e3816",
+    "saved_candidate_threshold": "0b4cec2934f0773f3f6479385c309b581d06964cb56fe3ff3884ac4913d082bc"
+  },
+  "random_states": {
+    "holdout": 2026,
+    "cv": 42,
+    "searches": 42
+  }
+}

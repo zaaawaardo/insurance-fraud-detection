@@ -1,0 +1,39 @@
+{
+  "holdout_rows": 3084,
+  "holdout_fraud": 185,
+  "holdout_results": {
+    "rf_tuned_contract_23": {
+      "threshold": 0.5,
+      "tn": 2488,
+      "fp": 411,
+      "fn": 116,
+      "tp": 69,
+      "accuracy": 0.829118028534371,
+      "precision": 0.14375,
+      "recall": 0.372972972972973,
+      "f1": 0.2075187969924812,
+      "roc_auc": 0.7413329852791736,
+      "pr_auc": 0.13716747719719583,
+      "specificity": 0.8582269748189031,
+      "fpr": 0.14177302518109694,
+      "fnr": 0.6270270270270271,
+      "mcc": 0.15144557725448718,
+      "brier": 0.13482397472352842,
+      "predicted_fraud": 480,
+      "actual_fraud": 185,
+      "confusion_matrix": [
+        [
+          2488,
+          411
+        ],
+        [
+          116,
+          69
+        ]
+      ],
+      "description": "Frozen winner evaluated once on the untouched holdout at fixed threshold 0.50; no selection used holdout data."
+    }
+  },
+  "improvement_claimed": null,
+  "evaluation_note": "Only the frozen winner was evaluated on the holdout, once, at the pre-registered fixed threshold 0.50."
+}
