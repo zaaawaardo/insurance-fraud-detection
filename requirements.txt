@@ -1,4 +1,27 @@
-numpy==2.5.4
-pandas==3.1.1
-scikit-learn==1.9.1
-joblib==1.6.0
+# ============================================================================
+# Shared project dependencies.
+# Image module (Mohamed Abdelhak) needs the CPU-only block for data inspection
+# and the optional blocks only for training / inference with model weights.
+# ============================================================================
+
+# --- Data inspection and image preprocessing (CPU) --------------------------
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8
+pandas>=2.1
+pyyaml>=6.0
+tqdm>=4.66
+pytest>=8.0
+
+# --- Optional local Jupyter installation ------------------------------------
+# jupyterlab>=4.0
+# ipykernel>=6.29
+
+# --- Image model code (Google Colab / Kaggle GPU) ----------------------------
+# torch>=2.4
+# torchvision>=0.19
+# ultralytics>=8.3
+# scikit-learn>=1.4
+# openpyxl>=3.1
+
+# --- Other team members ------------------------------------------------------

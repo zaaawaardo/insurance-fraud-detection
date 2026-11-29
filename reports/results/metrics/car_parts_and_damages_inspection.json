@@ -1,0 +1,459 @@
+{
+  "dataset": "car_parts_and_damages",
+  "root": "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset",
+  "folder_tree": "Car parts and car damages dataset/\n    Car damages dataset/  (3994 files inside)\n        File1/  (3992 files inside)\n            ann/  (998 files inside)\n            img/  (998 files inside)\n            masks_human/  (998 files inside)\n            masks_machine/  (998 files inside)\n        @PaxHeader\n        meta.json\n    Car parts dataset/  (3258 files inside)\n        File1/  (3256 files inside)\n            ann/  (814 files inside)\n            img/  (814 files inside)\n            masks_human/  (814 files inside)\n            masks_machine/  (814 files inside)\n        @PaxHeader\n        meta.json",
+  "file_extensions": {
+    ".png": 5254,
+    ".json": 1814,
+    ".jpg": 181,
+    "(none)": 2,
+    ".jpeg": 1
+  },
+  "n_image_files_on_disk": 1812,
+  "n_duplicate_file_names_on_disk": 441,
+  "image_quality": {
+    "n_checked": 1812,
+    "n_corrupted": 0,
+    "corrupted": [],
+    "n_exact_duplicate_groups": 441,
+    "exact_duplicates": [
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 101.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 101.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 102.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 102.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 103.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 103.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 104.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 104.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 105.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 105.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 106.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 106.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1061.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1061.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1062.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1062.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1063.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1063.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1064.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1064.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1065.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1065.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1066.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1066.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1067.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1067.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1068.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1068.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1069.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1069.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 107.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 107.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1070.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1070.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1071.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1071.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1072.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1072.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1073.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1073.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1074.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1074.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1075.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1075.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1076.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1076.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1077.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1077.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1078.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1078.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1079.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1079.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 108.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 108.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1080.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1080.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1081.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1081.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1082.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1082.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1083.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1083.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1084.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1084.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1085.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1085.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1086.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1086.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1087.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1087.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1088.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1088.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1089.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1089.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 109.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 109.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1090.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1090.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1091.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1091.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1092.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1092.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1093.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1093.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1094.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1094.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 112.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 112.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 113.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 113.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 114.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 114.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1143.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1143.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1144.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1144.png"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1145.jpg",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1145.jpg"
+      ],
+      [
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car parts dataset/File1/img/Car damages 1146.png",
+        "/home/moh/Projects/insurance-fraud-detection/data/raw/vehicle_images/Car parts and car damages dataset/Car damages dataset/File1/img/Car damages 1146.png"
+      ]
+    ],
+    "n_near_duplicate_groups": 0,
+    "near_duplicates_same_dhash": [],
+    "size_stats": {
+      "width_min": 487,
+      "width_median": 714.5,
+      "width_max": 1122,
+      "height_min": 280,
+      "height_median": 479.0,
+      "height_max": 690
+    }
+  },
+  "n_annotation_sets_found": 2,
+  "dataset_roles": {
+    "Car damages dataset/File1": "part",
+    "Car parts dataset/File1": "damage"
+  },
+  "annotation_sets": [
+    {
+      "format": "supervisely",
+      "source": "Car damages dataset/File1",
+      "role": "part",
+      "n_images_listed": 998,
+      "n_images_with_annotations": 998,
+      "n_images_without_annotations": 0,
+      "n_annotations": 15767,
+      "declared_categories": [
+        "Back-bumper",
+        "Back-door",
+        "Back-wheel",
+        "Back-window",
+        "Back-windshield",
+        "Fender",
+        "Front-bumper",
+        "Front-door",
+        "Front-wheel",
+        "Front-window",
+        "Grille",
+        "Headlight",
+        "Hood",
+        "License-plate",
+        "Mirror",
+        "Quarter-panel",
+        "Rocker-panel",
+        "Roof",
+        "Tail-light",
+        "Trunk",
+        "Windshield"
+      ],
+      "annotations_per_class": {
+        "Back-window": 1237,
+        "Mirror": 987,
+        "Front-window": 951,
+        "Fender": 935,
+        "Front-door": 917,
+        "Headlight": 914,
+        "Front-wheel": 885,
+        "Back-wheel": 865,
+        "Rocker-panel": 860,
+        "Quarter-panel": 855,
+        "Roof": 793,
+        "Back-door": 721,
+        "Tail-light": 721,
+        "Hood": 712,
+        "Front-bumper": 705,
+        "Windshield": 632,
+        "Grille": 577,
+        "Back-bumper": 443,
+        "Trunk": 416,
+        "License-plate": 370,
+        "Back-windshield": 271
+      },
+      "images_per_class": {
+        "Back-bumper": 441,
+        "Back-door": 714,
+        "Back-wheel": 856,
+        "Back-window": 812,
+        "Back-windshield": 270,
+        "Fender": 895,
+        "Front-bumper": 693,
+        "Front-door": 905,
+        "Front-wheel": 879,
+        "Front-window": 826,
+        "Grille": 531,
+        "Headlight": 658,
+        "Hood": 712,
+        "License-plate": 368,
+        "Mirror": 839,
+        "Quarter-panel": 838,
+        "Rocker-panel": 858,
+        "Roof": 790,
+        "Tail-light": 470,
+        "Trunk": 351,
+        "Windshield": 631
+      },
+      "unused_declared_categories": [],
+      "geometry_types": {
+        "polygon": 15767
+      },
+      "annotations_per_image": {
+        "min": 2,
+        "median": 17.0,
+        "max": 24
+      },
+      "bbox_area_fraction_of_image": {
+        "min": 8.878136479153025e-05,
+        "median": 0.031407191482554525,
+        "max": 0.9526756247053276
+      },
+      "imbalance_ratio_max_over_min": 4.6,
+      "category_kind_hints": {
+        "Back-bumper": "part",
+        "Back-door": "part",
+        "Back-wheel": "part",
+        "Back-window": "part",
+        "Back-windshield": "part",
+        "Fender": "part",
+        "Front-bumper": "part",
+        "Front-door": "part",
+        "Front-wheel": "part",
+        "Front-window": "part",
+        "Grille": "part",
+        "Headlight": "part",
+        "Hood": "part",
+        "License-plate": "part",
+        "Mirror": "part",
+        "Quarter-panel": "part",
+        "Rocker-panel": "part",
+        "Roof": "part",
+        "Tail-light": "part",
+        "Trunk": "part",
+        "Windshield": "part"
+      },
+      "extra_annotation_keys": [],
+      "tags": [],
+      "notes": [
+        "Folder name suggests 'damages' but the class names are part classes. Roles are decided from class names, not folder names - verify in the report."
+      ]
+    },
+    {
+      "format": "supervisely",
+      "source": "Car parts dataset/File1",
+      "role": "damage",
+      "n_images_listed": 814,
+      "n_images_with_annotations": 814,
+      "n_images_without_annotations": 0,
+      "n_annotations": 9084,
+      "declared_categories": [
+        "Broken part",
+        "Corrosion",
+        "Cracked",
+        "Dent",
+        "Flaking",
+        "Missing part",
+        "Paint chip",
+        "Scratch"
+      ],
+      "annotations_per_class": {
+        "Scratch": 3242,
+        "Dent": 1664,
+        "Broken part": 1500,
+        "Paint chip": 1356,
+        "Missing part": 632,
+        "Flaking": 337,
+        "Corrosion": 277,
+        "Cracked": 76
+      },
+      "images_per_class": {
+        "Broken part": 664,
+        "Corrosion": 109,
+        "Cracked": 67,
+        "Dent": 629,
+        "Flaking": 108,
+        "Missing part": 434,
+        "Paint chip": 279,
+        "Scratch": 517
+      },
+      "unused_declared_categories": [],
+      "geometry_types": {
+        "polygon": 9084
+      },
+      "annotations_per_image": {
+        "min": 1,
+        "median": 9.0,
+        "max": 136
+      },
+      "bbox_area_fraction_of_image": {
+        "min": 0.0,
+        "median": 0.0024326043406391216,
+        "max": 0.6594951485558638
+      },
+      "imbalance_ratio_max_over_min": 42.7,
+      "category_kind_hints": {
+        "Broken part": "damage",
+        "Corrosion": "damage",
+        "Cracked": "damage",
+        "Dent": "damage",
+        "Flaking": "damage",
+        "Missing part": "damage",
+        "Paint chip": "damage",
+        "Scratch": "damage"
+      },
+      "extra_annotation_keys": [],
+      "tags": [],
+      "notes": [
+        "Folder name suggests 'parts' but the class names are damage classes. Roles are decided from class names, not folder names - verify in the report."
+      ]
+    }
+  ],
+  "unrecognised_files": [],
+  "listed_in_annotations_but_missing_on_disk": [],
+  "n_listed_in_annotations_but_missing_on_disk": 0,
+  "n_on_disk_but_in_no_annotation_set": 0,
+  "pairing_scan": {
+    "images_with_part_class": 998,
+    "images_with_damage_class": 814,
+    "images_with_both_part_and_damage": 441,
+    "example_paired_images": [
+      "Car damages 101.png",
+      "Car damages 102.jpg",
+      "Car damages 103.png",
+      "Car damages 104.png",
+      "Car damages 105.png",
+      "Car damages 106.png",
+      "Car damages 1061.png",
+      "Car damages 1062.png",
+      "Car damages 1063.png",
+      "Car damages 1064.png"
+    ],
+    "caveat": "Based on class-name hints (src/config.py) and on file NAMES being identical across annotation sets. Identical names could still be different pictures. Confirm by viewing images before relying on this."
+  },
+  "documented_vs_measured": [
+    "Measured: 1812 image files, 24851 annotations, 29 classes in use.",
+    "Documented part_images = 998",
+    "Documented damage_images = 814",
+    "Documented polygons_total = 24851",
+    "Documented n_part_classes = 21",
+    "Documented n_damage_classes = 8"
+  ]
+}

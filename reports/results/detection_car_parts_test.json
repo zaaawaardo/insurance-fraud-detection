@@ -1,0 +1,47 @@
+{
+  "source": "Real Colab test-split evaluation output provided by Mohamed Abdelhak. No synthetic values.",
+  "model": "YOLO11n part detector",
+  "dataset": "Car Parts (21 classes)",
+  "split": "test",
+  "checkpoint": "models/part_detection/yolo11n_parts.pt",
+  "hardware": "Tesla T4 (CUDA), Colab",
+  "imgsz": 640,
+  "images": 149,
+  "instances": 2399,
+  "results": {
+    "metrics/precision(B)": 0.8822833467486174,
+    "metrics/recall(B)": 0.8363605570287246,
+    "metrics/mAP50(B)": 0.8882236990770926,
+    "metrics/mAP50-95(B)": 0.6548006283202578,
+    "fitness": 0.6548006283202578
+  },
+  "speed_ms_per_image": {
+    "preprocess": 2.8,
+    "inference": 8.4,
+    "loss": 0.0,
+    "postprocess": 6.4
+  },
+  "per_class": {
+    "Back-bumper": {"precision": 0.966, "recall": 0.727, "mAP50": 0.856, "mAP50-95": 0.623, "images": 75, "instances": 77},
+    "Back-door": {"precision": 0.935, "recall": 0.93, "mAP50": 0.975, "mAP50-95": 0.859, "images": 113, "instances": 114},
+    "Back-wheel": {"precision": 0.972, "recall": 0.961, "mAP50": 0.991, "mAP50-95": 0.802, "images": 129, "instances": 129},
+    "Back-window": {"precision": 0.906, "recall": 0.842, "mAP50": 0.895, "mAP50-95": 0.566, "images": 121, "instances": 190},
+    "Back-windshield": {"precision": 0.89, "recall": 0.913, "mAP50": 0.95, "mAP50-95": 0.779, "images": 46, "instances": 46},
+    "Fender": {"precision": 0.906, "recall": 0.901, "mAP50": 0.949, "mAP50-95": 0.718, "images": 135, "instances": 142},
+    "Front-bumper": {"precision": 0.929, "recall": 0.903, "mAP50": 0.957, "mAP50-95": 0.756, "images": 100, "instances": 103},
+    "Front-door": {"precision": 0.987, "recall": 0.964, "mAP50": 0.987, "mAP50-95": 0.866, "images": 137, "instances": 138},
+    "Front-wheel": {"precision": 0.96, "recall": 0.97, "mAP50": 0.978, "mAP50-95": 0.805, "images": 135, "instances": 135},
+    "Front-window": {"precision": 0.892, "recall": 0.852, "mAP50": 0.887, "mAP50-95": 0.594, "images": 125, "instances": 145},
+    "Grille": {"precision": 0.832, "recall": 0.773, "mAP50": 0.807, "mAP50-95": 0.572, "images": 75, "instances": 77},
+    "Headlight": {"precision": 0.9, "recall": 0.732, "mAP50": 0.811, "mAP50-95": 0.612, "images": 102, "instances": 147},
+    "Hood": {"precision": 0.98, "recall": 0.891, "mAP50": 0.958, "mAP50-95": 0.815, "images": 108, "instances": 108},
+    "License-plate": {"precision": 0.686, "recall": 0.689, "mAP50": 0.738, "mAP50-95": 0.511, "images": 54, "instances": 54},
+    "Mirror": {"precision": 0.883, "recall": 0.817, "mAP50": 0.893, "mAP50-95": 0.512, "images": 125, "instances": 148},
+    "Quarter-panel": {"precision": 0.855, "recall": 0.706, "mAP50": 0.838, "mAP50-95": 0.533, "images": 123, "instances": 125},
+    "Rocker-panel": {"precision": 0.901, "recall": 0.933, "mAP50": 0.951, "mAP50-95": 0.644, "images": 134, "instances": 134},
+    "Roof": {"precision": 0.809, "recall": 0.802, "mAP50": 0.836, "mAP50-95": 0.413, "images": 121, "instances": 121},
+    "Tail-light": {"precision": 0.738, "recall": 0.696, "mAP50": 0.756, "mAP50-95": 0.477, "images": 75, "instances": 115},
+    "Trunk": {"precision": 0.672, "recall": 0.585, "mAP50": 0.651, "mAP50-95": 0.402, "images": 53, "instances": 65},
+    "Windshield": {"precision": 0.93, "recall": 0.977, "mAP50": 0.992, "mAP50-95": 0.891, "images": 86, "instances": 86}
+  }
+}

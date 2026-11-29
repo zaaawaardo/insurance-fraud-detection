@@ -1,0 +1,47 @@
+{
+  "source": "Real Colab validation output provided by Mohamed Abdelhak after training the YOLO11n part detector. Values are transcribed from the printed Ultralytics table; no synthetic values.",
+  "model": "YOLO11n part detector",
+  "dataset": "Car Parts (21 classes)",
+  "split": "val",
+  "checkpoint": "runs/detect/models/part_detection/weights/best.pt",
+  "hardware": "Tesla T4 (CUDA), Colab",
+  "imgsz": 640,
+  "images": 145,
+  "instances": 2277,
+  "results": {
+    "precision": 0.891,
+    "recall": 0.821,
+    "mAP50": 0.879,
+    "mAP50-95": 0.658
+  },
+  "speed_ms_per_image": {
+    "preprocess": 1.5,
+    "inference": 5.1,
+    "loss": 0.0,
+    "postprocess": 6.8
+  },
+  "per_class": {
+    "Back-bumper": {"precision": 0.964, "recall": 0.843, "mAP50": 0.915, "mAP50-95": 0.746, "images": 63, "instances": 63},
+    "Back-door": {"precision": 0.931, "recall": 0.94, "mAP50": 0.932, "mAP50-95": 0.786, "images": 98, "instances": 100},
+    "Back-wheel": {"precision": 0.969, "recall": 0.928, "mAP50": 0.969, "mAP50-95": 0.791, "images": 124, "instances": 125},
+    "Back-window": {"precision": 0.918, "recall": 0.8, "mAP50": 0.899, "mAP50-95": 0.609, "images": 118, "instances": 180},
+    "Back-windshield": {"precision": 0.976, "recall": 0.872, "mAP50": 0.916, "mAP50-95": 0.779, "images": 47, "instances": 47},
+    "Fender": {"precision": 0.95, "recall": 0.896, "mAP50": 0.927, "mAP50-95": 0.707, "images": 130, "instances": 134},
+    "Front-bumper": {"precision": 0.937, "recall": 0.891, "mAP50": 0.92, "mAP50-95": 0.712, "images": 99, "instances": 101},
+    "Front-door": {"precision": 0.962, "recall": 0.923, "mAP50": 0.95, "mAP50-95": 0.817, "images": 133, "instances": 136},
+    "Front-wheel": {"precision": 0.96, "recall": 0.962, "mAP50": 0.986, "mAP50-95": 0.821, "images": 130, "instances": 132},
+    "Front-window": {"precision": 0.868, "recall": 0.807, "mAP50": 0.873, "mAP50-95": 0.615, "images": 118, "instances": 139},
+    "Grille": {"precision": 0.768, "recall": 0.759, "mAP50": 0.779, "mAP50-95": 0.532, "images": 72, "instances": 79},
+    "Headlight": {"precision": 0.969, "recall": 0.756, "mAP50": 0.829, "mAP50-95": 0.651, "images": 95, "instances": 127},
+    "Hood": {"precision": 0.992, "recall": 0.888, "mAP50": 0.95, "mAP50-95": 0.833, "images": 98, "instances": 98},
+    "License-plate": {"precision": 0.691, "recall": 0.647, "mAP50": 0.731, "mAP50-95": 0.54, "images": 51, "instances": 51},
+    "Mirror": {"precision": 0.805, "recall": 0.763, "mAP50": 0.823, "mAP50-95": 0.465, "images": 119, "instances": 139},
+    "Quarter-panel": {"precision": 0.888, "recall": 0.65, "mAP50": 0.83, "mAP50-95": 0.535, "images": 119, "instances": 120},
+    "Rocker-panel": {"precision": 0.906, "recall": 0.897, "mAP50": 0.94, "mAP50-95": 0.676, "images": 129, "instances": 129},
+    "Roof": {"precision": 0.839, "recall": 0.77, "mAP50": 0.877, "mAP50-95": 0.441, "images": 111, "instances": 113},
+    "Tail-light": {"precision": 0.751, "recall": 0.757, "mAP50": 0.78, "mAP50-95": 0.487, "images": 70, "instances": 107},
+    "Trunk": {"precision": 0.694, "recall": 0.529, "mAP50": 0.643, "mAP50-95": 0.423, "images": 55, "instances": 68},
+    "Windshield": {"precision": 0.97, "recall": 0.955, "mAP50": 0.981, "mAP50-95": 0.854, "images": 89, "instances": 89}
+  },
+  "note": "This is Ultralytics' automatic validation split (145 images). The official test split (149 images) still needs an explicit model.val(..., split='test') call."
+}
