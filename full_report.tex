@@ -1,0 +1,1111 @@
+% ============================================================================
+%  Insurance Fraud Detection -- Final Project Report
+%  Build:  pdflatex full_report.tex   (run twice for the table of contents)
+%  Figures are read from the repository root (see \graphicspath below).
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encoding and fonts (all Type 1; no bitmap fonts) ------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}                 % Times text and maths
+\renewcommand{\sfdefault}{\rmdefault}   % headings/captions use the same serif family
+\usepackage{courier}                  % Courier for code
+\usepackage{amsmath}
+\usepackage[final,tracking=true]{microtype}
+
+% ---------- Page layout ---------------------------------------------------------
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.3cm,right=2.3cm,
+            headheight=14pt,headsep=0.8cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ---------- Colours -------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{brand}{HTML}{222222}
+\definecolor{accent}{HTML}{444444}
+\definecolor{muted}{HTML}{666666}
+\definecolor{rulegray}{HTML}{BBBBBB}
+\definecolor{rowalt}{HTML}{F4F4F4}
+\definecolor{codebg}{HTML}{F6F6F6}
+\definecolor{warn}{HTML}{B7791F}
+
+% ---------- Tables, lists, captions, figures -----------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont={bf,sf},textfont=it,labelsep=period,
+            skip=6pt,justification=centering,singlelinecheck=on]{caption}
+\usepackage{subcaption}
+\captionsetup[subfigure]{font=footnotesize,labelfont={bf,sf},textfont=it}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabstyle}{\small\renewcommand{\arraystretch}{1.25}\rowcolors{2}{white}{rowalt}}
+\setlist{itemsep=0.25em,topsep=0.3em,parsep=0pt,leftmargin=*}
+\setlist[enumerate]{label=\textbf{\arabic*.}}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.15}
+
+% Figures are looked up relative to the repository root.
+% Edit the second path if you build outside the repository.
+\graphicspath{{./}{/home/moh/Projects/insurance-fraud-detection/}}
+\newcommand{\fig}[2]{\includegraphics[#1]{\detokenize{#2}}}
+
+% ---------- Inline code: robust in arguments, breakable at / _ . ---------------
+\ExplSyntaxOn
+\cs_generate_variant:Nn \tl_replace_all:Nnn { Nxx }
+\NewDocumentCommand{\code}{m}
+ {
+  \group_begin:
+  \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#1} }
+  \tl_replace_all:Nnn \l_tmpa_tl { / } { /\allowbreak{} }
+  \tl_replace_all:Nxx \l_tmpa_tl { \c_underscore_str } { \c_underscore_str\allowbreak{} }
+  \tl_replace_all:Nnn \l_tmpa_tl { . } { .\allowbreak{} }
+  \tl_replace_all:Nnn \l_tmpa_tl { = } { =\allowbreak{} }
+  \texttt{\small\l_tmpa_tl}
+  \group_end:
+ }
+\ExplSyntaxOff
+
+% ---------- Code blocks ----------------------------------------------------------
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=leftline, rulecolor=\color{brand}, framerule=2pt,
+  xleftmargin=8pt, framexleftmargin=6pt, xrightmargin=2pt,
+  aboveskip=0.7em, belowskip=0.5em,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, upquote=true
+}
+\usepackage{textcomp}
+
+% ---------- Call-out boxes ---------------------------------------------------------
+\usepackage[most]{tcolorbox}
+\newtcolorbox{callout}[2][brand]{%
+  enhanced, breakable, colback=#1!6, frame hidden, boxrule=0pt, arc=0pt,
+  borderline west={2.4pt}{0pt}{#1}, left=9pt, right=8pt, top=6pt, bottom=6pt,
+  before upper={\noindent{\sffamily\bfseries\small\color{#1}#2}\par\smallskip},
+  before skip=0.8em, after skip=0.8em}
+
+% Set to \placeholdersfalse to hide the pending-contribution box in Section 5.
+\newif\ifplaceholders
+\placeholderstrue
+
+% ---------- Headings ---------------------------------------------------------------
+\usepackage[explicit]{titlesec}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\titleformat{\section}
+  {\raggedright\Large\bfseries\scshape\color{brand}}{\thesection}{0.6em}{#1}
+  [{\vspace{-0.3em}\color{rulegray}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\raggedright\large\bfseries\itshape\color{accent}}{\thesubsection}{0.6em}{#1}
+\titlespacing*{\section}{0pt}{1.8em}{0.9em}
+\titlespacing*{\subsection}{0pt}{1.3em}{0.5em}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\cmdlabel}[1]{\par\medskip\noindent{\sffamily\bfseries\small\color{brand}#1}\par\nopagebreak}
+
+% ---------- Header / footer -----------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Insurance Fraud Detection \textperiodcentered{} Final Project Report}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrule}{{\color{rulegray}\hrule width\headwidth height 0.4pt}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ \ #1}{}}
+
+% ---------- Hyperlinks (load last) -------------------------------------------------------
+\usepackage[colorlinks=true,linkcolor=brand,urlcolor=accent,citecolor=brand,
+            pdftitle={Insurance Fraud Detection -- Final Project Report},
+            pdfauthor={Abdelhak Mohamed, Kelanemer Marouane Khalil, Zanaz Ikram}]{hyperref}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+% ============================================================================
+%  TITLE PAGE
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.0cm}
+
+{\sffamily\large\bfseries\color{brand}Université M’hamed Bougara de Boumerdès\par}
+\vspace{0.15cm}
+{\sffamily\color{muted}M’hamed Bougara University of Boumerdès\par}
+
+\vspace{3.0cm}
+{\color{brand}\rule{0.55\textwidth}{1.4pt}\par}
+\vspace{0.7cm}
+{\sffamily\large\textls[160]{FINAL PROJECT REPORT}\par}
+\vspace{0.5cm}
+{\sffamily\fontsize{30}{36}\selectfont\bfseries\color{brand}Insurance Fraud\\[2pt]Detection\par}
+\vspace{0.6cm}
+{\large\itshape A three-agent fraud-detection system with rule-based fusion\\
+and an evidence dashboard\par}
+\vspace{0.7cm}
+{\color{brand}\rule{0.55\textwidth}{1.4pt}\par}
+
+\vfill
+
+{\sffamily\bfseries\color{brand}Team members\par}
+\vspace{0.3cm}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ll}
+\toprule
+\sffamily\bfseries Student & \sffamily\bfseries Main responsibility \\
+\midrule
+Abdelhak Mohamed          & Image processing, CNN and detectors \\
+Kelanemer Marouane Khalil & Text processing and NLP \\
+Zanaz Ikram               & Tabular data, Random Forest and evidence dashboard \\
+\bottomrule
+\end{tabular}\par}
+
+\vfill
+{\sffamily\color{muted}November 2026\par}
+\vspace{0.5cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+%  EXECUTIVE SUMMARY
+% ============================================================================
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+\markboth{Executive summary}{}
+
+This report documents a three-agent insurance-fraud detection system. An
+\emph{image agent} (YOLO11n damage and part detectors plus a ResNet-18 CNN), a
+\emph{text agent} (TF-IDF with Multinomial Naive Bayes on claim descriptions) and
+a \emph{tabular agent} (Random Forest v2) each own one data source and expose one
+public Python function. The three source datasets share no validated claim key, so
+the project provides an evidence dashboard that shows the three signals
+separately, and an additive, rule-based fusion layer that combines them when the
+caller supplies the missing claim-to-image link.
+
+\begin{callout}{Scope of the claims}
+No fused model was trained and no fused accuracy, precision, recall or ROC-AUC is
+claimed. Every number in this report comes from a measured result file in the
+repository.
+\end{callout}
+
+\begin{table}[htbp]
+\centering
+\caption{Measured results at a glance (details in Sections~\ref{sec:text}--\ref{sec:tabular}).}
+\tabstyle
+\begin{tabularx}{\linewidth}{llYY}
+\toprule
+\sffamily\bfseries Agent & \sffamily\bfseries Model & \sffamily\bfseries Evaluation set & \sffamily\bfseries Key measured result \\
+\midrule
+Image & ResNet-18 CNN    & CarDD test, 374 images       & macro-F1 0.8171 \\
+Image & YOLO11n (damage) & CarDD test, 785 instances    & mAP@0.5 0.7091; mAP@0.5--0.95 0.5585 \\
+Image & YOLO11n (parts)  & Parts test, 149 images       & mAP@0.5 0.8882; mAP@0.5--0.95 0.6548 \\
+Text  & TF-IDF + NB      & 131-row test split           & PR-AUC 0.1011 (random 0.1069); ROC-AUC 0.4451 \\
+Tabular & Random Forest v2 & 3084-row holdout, thr.\ 0.50 & PR-AUC 0.1372; ROC-AUC 0.7413; fraud F1 0.2075 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two model agents are complete with measured outputs. The tabular agent has a
+frozen winner, measured holdout results and a public interface, but its source
+module, documentation and tests are still missing (Section~\ref{sec:tabular}).
+
+% ============================================================================
+\section{Full project file structure}
+\label{sec:structure}
+
+The tree below reflects the repository at the time of writing. Raw datasets,
+model weights and the three large local \code{DATA} files are intentionally
+excluded from Git, but are present in the working checkout used for this report.
+
+\begin{lstlisting}
+insurance-fraud-detection/
+|-- README.md                          short project description and members
+|-- full_report.tex / .pdf             this report
+|-- predict.py                         frozen RF v2 public interface
+|-- run_app.py                         dashboard launcher
+|-- config/
+|   `-- artifact_hashes.json           21-file SHA-256 manifest
+|-- data/
+|   |-- raw/                           source text and image datasets (local)
+|   |-- processed/                     text CSVs and symlinked YOLO image tree
+|   `-- DATA/                          local dashboard inputs (git-ignored)
+|-- models/
+|   |-- cnn/cardd_cnn.pt               CNN checkpoint (local, git-ignored)
+|   |-- damage_detection/              YOLO11n damage checkpoint
+|   |-- part_detection/                YOLO11n part checkpoint
+|   |-- nlp/                           NB pipeline and metadata
+|   |-- random_forest_model.pkl        original baseline artefacts
+|   `-- candidates/random_forest_v2/   frozen RF v2 winner (LFS pipeline.pkl)
+|-- reports/
+|   |-- figures/cnn/                   six measured CNN confusion matrices
+|   |-- figures/nlp/                   seven measured text-model figures
+|   `-- results/                       JSON metrics, inspection JSON and CSV exports
+|       `-- metrics/                   five measured dataset-distribution figures
+|-- src/
+|   |-- data/, detection/, preprocessing/, evaluation/, inference/
+|   |-- image_model/                   dataset, model, train, predict, evaluate
+|   |-- text_model/                    dataset, NB, train, evaluate, predict
+|   |-- fraud_model/                   __init__.py only; module code still missing
+|   |-- integration/                   additive fusion layer
+|   |   |-- agents.py
+|   |   |-- blackboard.py
+|   |   |-- feature_fusion.py
+|   |   `-- prediction_pipeline.py
+|   `-- utils/
+|-- integration/                       evidence dashboard (separate dir)
+|   |-- config.py, datasets.py, validation.py, rf_adapter.py
+|   |-- orchestrator.py, service.py, preservation.py, server.py
+|   `-- static/                        index.html, styles.css, app.js
+|-- experiments/rf_v2/                 RF v2 CV and freeze scripts/results
+|-- demo/
+|   `-- fusion_cli.py                  command-line fusion demo
+`-- tests/                             image, text, data, dashboard and fusion tests
+\end{lstlisting}
+
+\begingroup\emergencystretch=6em
+The measured result files used in this report are
+\code{reports/results/cnn_eval_test.json}, \code{cnn_eval_test.csv},
+\code{cnn_test_predictions.csv}, \code{cnn_history.json},
+\code{detection_cardd_test.json}, \code{detection_car_parts_test.json},
+\code{nb_metrics.json}, \code{nb_test_predictions.csv},
+\code{evaluation_metrics.json}, and the inspection JSON and figures under
+\code{reports/results/metrics/}. Every figure in this report is an existing
+measured artefact; no result figure was generated for this document.
+\par\endgroup
+
+% ============================================================================
+\section{Architecture: three agents, a dashboard and a fusion layer}
+\label{sec:architecture}
+
+The system has three model agents. Each agent owns one raw data source, produces
+one structured signal, and exposes a public Python function. The three source
+datasets are not linked by a validated claim key, so the project also contains:
+
+\begin{itemize}
+  \item an \emph{evidence dashboard} that displays the three signals separately;
+  \item an \emph{additive fusion layer} that can combine them when a caller
+        supplies the missing claim-to-image link.
+\end{itemize}
+
+\subsection{The three model agents}
+
+\begin{table}[htbp]
+\centering
+\caption{The three model agents and their public contracts.}
+\tabstyle
+\begin{tabularx}{\linewidth}{lYYY}
+\toprule
+\sffamily\bfseries Agent & \sffamily\bfseries Input & \sffamily\bfseries Model & \sffamily\bfseries Public output \\
+\midrule
+Image   & Vehicle photograph & YOLO11n detectors + ResNet-18 CNN baseline & \code{analyze_image()} JSON \\
+Text    & Claim \code{Description} & TF-IDF + Multinomial Naive Bayes & \code{predict_report()} score object \\
+Tabular & Claim table (23 contract features) & Random Forest v2 & \code{predict_fraud()} probability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The image and text model code is complete. The tabular model has a frozen winner,
+measured holdout results and a public prediction interface, but the source under
+\code{src/fraud_model/} is still only an empty package. This is recorded
+honestly in Section~\ref{sec:tabular}.
+
+\subsection{Evidence dashboard (top-level \texttt{integration/})}
+
+Ikram’s dashboard is an evidence viewer, not a fusion engine. It displays three
+separate panels:
+
+\begin{itemize}
+  \item \textbf{Random Forest:} live fraud prediction from \code{predict.py} and
+        the frozen RF v2 pipeline at threshold 0.50;
+  \item \textbf{NLP:} original rows from \code{text_oof_scores.csv}, validated and
+        displayed without modifying values;
+  \item \textbf{CNN:} original damage predictions from
+        \code{cnn_test_predictions.csv}, labelled as damage results rather
+        than fraud verdicts.
+\end{itemize}
+
+\begingroup\emergencystretch=6em
+Its orchestrator sets \code{FUSION_MODE = "EVIDENCE_ONLY"} and
+\code{FUSION_STATUS = "NOT_APPLICABLE_INDEPENDENT_DATASETS"}. It explicitly does
+not join \code{PolicyNumber}, \code{ClaimID} and \code{image_id}, does not create
+a global fraud score and does not infer a shared record key. It is launched with
+\code{python run_app.py}. This work was not overwritten by the fusion layer.
+\par\endgroup
+
+\subsection{Additive fusion layer (\texttt{src/integration/})}
+
+The fusion layer is a new, additive package. It does not modify Ikram’s
+dashboard, the text model, the image model or the root \code{predict.py}. Its
+files are:
+
+\begin{table}[htbp]
+\centering
+\caption{Files of the additive fusion layer (the first four live under \texttt{src/integration/}).}
+\tabstyle
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth}Y}
+\toprule
+\sffamily\bfseries File & \sffamily\bfseries Responsibility \\
+\midrule
+\code{agents.py} & \code{AgentMessage}, \code{ImageAgent}, \code{TextAgent}, \code{TabularAgent} \\
+\code{blackboard.py} & claim-keyed shared state with copies and explicit missing tracking \\
+\code{feature_fusion.py} & \code{FusionAgent} and \code{collect_features()} \\
+\code{prediction_pipeline.py} & \code{ClaimInput} and \code{analyze_claim()} \\
+\code{demo/fusion_cli.py} & command-line demo, separate from \code{run_app.py} \\
+\code{tests/test_fusion_layer.py} & eight synthetic coordination tests \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each agent wraps one real model function and returns a uniform
+\code{AgentMessage}. The message schema is:
+
+\begin{table}[htbp]
+\centering
+\caption{The common agent message contract.}
+\tabstyle
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.24\linewidth}Y}
+\toprule
+\sffamily\bfseries Field & \sffamily\bfseries Meaning \\
+\midrule
+\code{agent} & \code{image}, \code{text}, \code{tabular} or \code{fusion} \\
+\code{claim_id} & caller-supplied claim key; may be \code{null} \\
+\code{payload} & model-specific structured result, JSON-friendly \\
+\code{confidence} & probability when the model returned one; otherwise \code{null} \\
+\code{status} & \code{ok} or \code{unavailable} \\
+\code{explanation} & short human-readable reason list \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Missing inputs or unavailable artefacts produce \code{status="unavailable"}
+with a reason. No probability or damage result is fabricated. The blackboard
+stores one message per agent for a claim and returns deep copies so that one
+agent cannot mutate another agent’s message.
+
+\subsection{Call sequence and blackboard}
+
+\code{analyze_claim()} runs the agents once each, then fuses their messages.
+The sequence is deterministic:
+
+\begin{enumerate}
+  \item \code{ImageAgent.run()} calls \code{analyze_image(image_path)} and
+        records detections, damage classes, part and bbox information.
+  \item \code{TextAgent.run()} calls \code{predict_report(description)} and
+        records \code{p_text_fraud}, label, threshold and top words.
+  \item \code{TabularAgent.run()} lazily loads root \code{predict.py} and calls
+        \code{predict_fraud(tabular_features)} for the 23-feature contract.
+  \item Each message is written to \code{Blackboard(claim_id)} under its agent
+        name; unavailable agents are still recorded.
+  \item \code{FusionAgent.decide()} reads the messages and emits the final
+        decision, reasons, risk flags, missing list and evidence snapshot.
+\end{enumerate}
+
+Because the image datasets contain no \code{ClaimID} or \code{PolicyID}, the
+caller must supply the claim-to-image link through
+\code{ClaimInput.image_path}. Without it the image agent records missing
+evidence rather than guessing a match.
+
+\subsection{Decision policy}
+
+\code{FusionAgent.decide()} applies an explicit rule, not a learned model.
+The three risk flags are:
+
+\begin{enumerate}
+  \item the tabular probability reaches its own saved threshold (0.50 for the
+        frozen RF v2);
+  \item the text score reaches its saved suspicious threshold (0.0273);
+  \item a trusted detected damage type is absent from the damage types reported
+        in the claim.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Fusion decision matrix.}
+\tabstyle
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+\sffamily\bfseries Condition & \sffamily\bfseries Risk flag & \sffamily\bfseries Decision \\
+\midrule
+Any risk flag present & at least one & \code{REVIEW} \\
+No flag, but one or more agents unavailable & none & \code{INSUFFICIENT_EVIDENCE} \\
+No flag and all three agents ran & none & \code{NORMAL} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crack is recorded but excluded from the consistency rule because it is rare and
+weak. Only dent, scratch, glass shatter and tire flat are trusted for this rule.
+The frozen RF v2 contract has 23 tabular features and no text feature, so the
+text signal is treated as an independent signal and is not double-counted.
+
+Every output contains \code{decision}, \code{reasons}, \code{missing},
+\code{risk_flags}, \code{evidence}, \code{features} and a \code{policy} string
+that states: ``rule-based fusion; no fused model trained, performance not
+measured''.
+
+\subsection{Worked example: real CLI smoke test}
+
+A real CLI run with a claim description and a CarDD test image, with no tabular
+features supplied, produced the following behaviour:
+
+\begin{lstlisting}
+claim_id: C001
+decision: REVIEW
+missing: ['tabular']
+risk_flags:
+  - text score reached its suspicious threshold
+  - image damage types are inconsistent with the claim
+available_agents: ['image', 'text']
+image:    ok, cnn_classifier, 4 detections
+text:     ok, p_text_fraud=0.1074, label='SUSPICIOUS', threshold=0.0273
+tabular:  unavailable ("no tabular features supplied")
+policy:   rule-based fusion; no fused model trained, performance not measured
+\end{lstlisting}
+
+This verifies coordination only. It is not a performance measurement and it does
+not imply that the decision was correct for a real claim.
+
+\subsection{What ``multi-agent'' means here}
+
+The system is a three-agent architecture plus a fusion agent:
+
+\begin{itemize}
+  \item each model agent has its own input, model and output contract;
+  \item each agent communicates through a common message type;
+  \item a blackboard provides shared state keyed by claim;
+  \item a fusion agent coordinates the messages into a decision.
+\end{itemize}
+
+It is \emph{not} an autonomous multi-agent AI system. The agents do not plan,
+negotiate, choose their own tools, learn from interaction or adapt over time.
+The correct description is:
+
+\begin{callout}{Accurate description}
+\itshape A three-agent fraud-detection system with a rule-based fusion layer.
+\end{callout}
+
+No learned fusion model was trained, because there is no labelled dataset that
+links images, text and tabular claims through one validated key. Consequently,
+no fused accuracy, precision, recall or ROC-AUC is claimed.
+
+% ============================================================================
+\section{Agent 1 --- Text model (Kelanemer Marouane Khalil)}
+\label{sec:text}
+
+\subsection{Dataset and preprocessing}
+
+The text module uses \code{data/raw/text_reports/train_claims.csv} and
+\code{test_claims.csv}. After cleaning there are 652 labelled claim
+descriptions: 582 non-fraud and 70 fraud (10.7\% fraud), split into 521 training
+and 131 test rows. Cleaning lowercases text, removes URLs, emails and HTML,
+replaces numbers with \code{num}, removes punctuation, keeps negations, and drops
+rows with fewer than five words, conflicting labels or exact duplicates.
+
+\begin{table}[htbp]
+\centering
+\caption{Cleaned text dataset counts after the stratified split.}
+\tabstyle
+\begin{tabular}{lrr}
+\toprule
+\sffamily\bfseries Split & \sffamily\bfseries Non-fraud & \sffamily\bfseries Fraud \\
+\midrule
+Training & 465 & 56 \\
+Test     & 117 & 14 \\
+\midrule
+Total    & 582 & 70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The class imbalance (about 9:1) explains why PR-AUC, rather than accuracy, was
+used for model selection.
+
+\subsection{Training}
+
+The pipeline is \code{Description} $\rightarrow$ \code{clean_text} $\rightarrow$
+TF-IDF (1--2 grams) $\rightarrow$ Multinomial Naive Bayes. TF-IDF uses
+\code{min_df=3}, \code{max_df=0.9} and sublinear term frequency. The
+\code{alpha} value and n-gram range were selected by 5-fold PR-AUC on training
+rows. The decision threshold 0.0273 was taken from out-of-fold training
+predictions at 80\% fraud recall. The final pipeline was refitted on all
+labelled rows.
+
+\subsection{Measured results}
+
+\begin{table}[htbp]
+\centering
+\caption{Text-model results on the 131-row test split. The random-baseline
+PR-AUC is 0.1069, so this model is below random on PR-AUC.}
+\tabstyle
+\begin{tabular}{lcccc}
+\toprule
+\sffamily\bfseries Model & \sffamily\bfseries PR-AUC & \sffamily\bfseries ROC-AUC &
+\sffamily\bfseries Precision @ 80\% recall & \sffamily\bfseries Train time (s) \\
+\midrule
+Naive Bayes & 0.1011 & 0.4451 & 0.1091 & 11.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the deployed threshold 0.0273, fraud recall is 0.8571, fraud precision
+0.1034, fraud F1 0.1846, and 88.55\% of claims are flagged. The confusion matrix
+is TP=12, FP=104, FN=2, TN=13. The high recall and low precision are the direct
+consequence of choosing the threshold from 80\% recall on out-of-fold training
+scores.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.78\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/figures/nlp/nb_pr_roc.png}
+  \caption{Precision--recall and ROC curves on the test split.}
+\end{subfigure}
+
+\vspace{0.8em}
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/figures/nlp/nb_score_distribution.png}
+  \caption{Fraud-score distribution by true class.}
+\end{subfigure}
+\caption{Measured behaviour of the Naive Bayes text model. Both summary scores are at
+or below the random baseline (PR-AUC 0.1011 vs.\ 0.1069; ROC-AUC 0.4451 vs.\ 0.5)
+and the two score distributions overlap heavily, which explains the weak
+discrimination.}
+\end{figure}
+
+\subsection{Input and output}
+
+\code{src.text_model.predict.predict_report(text)} returns
+\code{p_text_fraud}, a label (\code{OK} or \code{SUSPICIOUS}), the threshold,
+and the top fraud/legitimate words. Out-of-fold scores are exported to
+\code{data/processed/text/text_oof_scores.csv} with \code{row_id},
+\code{ClaimID}, \code{Description}, \code{FraudLabel}, \code{split} and
+\code{p_text_fraud}. The frozen RF v2 contract contains no text feature, so
+the fusion layer treats the text score as an independent signal.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item The descriptions are template summaries of structured fields and
+        contain little fraud-specific wording.
+  \item PR-AUC 0.1011 is below the random baseline 0.1069.
+  \item ROC-AUC 0.4451 is below 0.5, so the ranking is not useful in general.
+  \item The deployed threshold flags 88.55\% of claims; precision is 0.1034.
+  \item The test split has only 14 fraud cases, so metric uncertainty is large.
+  \item The text model is a triage signal, not a standalone fraud decision.
+\end{itemize}
+
+% ============================================================================
+\section{Agent 2 --- Image model and detectors (Abdelhak Mohamed)}
+\label{sec:image}
+
+\subsection{Dataset and preprocessing}
+
+CarDD contains 4000 vehicle images, 8740 annotations and six damage classes with
+an official 2816/810/374 train/val/test split and no corrupted images. The class
+counts are scratch 3595, dent 2543, crack 898, lamp broken 704, glass shatter
+681 and tire flat 319. The car-parts package adds 1812 photographs, 15767 part
+polygons (21 classes) and 9084 damage polygons (8 classes); 441 images appear in
+both packages and are kept in the same split.
+
+Annotations were converted to YOLO format with leakage-safe splits (seed 42,
+70/15/15). The processed image tree uses symlinks by default to avoid
+duplication. Figure~\ref{fig:datasets} shows two measured inspection outputs from
+\code{scripts/inspect_dataset.py}; they show the class imbalance that drives the
+per-class behaviour later in this section.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.74\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/results/metrics/cardd_class_distribution_annotations_instances_train2017.json.png}
+  \caption{CarDD train split: six damage classes.}
+\end{subfigure}
+
+\vspace{0.8em}
+\begin{subfigure}[t]{0.50\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/results/metrics/car_parts_and_damages_class_distribution_Car_damages_dataset_File1.png}
+  \caption{Car-parts package: 21 part classes.}
+\end{subfigure}
+\caption{Measured class distributions. Scratch and dent dominate CarDD, while
+crack, lamp broken, glass shatter and tire flat are comparatively rare.}
+\label{fig:datasets}
+\end{figure}
+
+\subsection{Training}
+
+The ResNet-18 CNN started from ImageNet weights and was trained on the CarDD
+training split with batch size 32, AdamW learning rate $3\times10^{-4}$, a cosine
+schedule and AMP on a Tesla T4 in Colab. It was configured for 20 epochs; early
+stopping fired at epoch 17 after five epochs without validation macro-F1
+improvement. The best checkpoint is epoch 12, with validation macro-F1 0.8410.
+There is no resume support. No model was trained on the local laptop.
+
+Both YOLO11n detectors were trained for 100 epochs at image size 640. The damage
+detector used CarDD and the part detector used the Car Parts package.
+
+\subsection{Measured CNN results}
+
+The CNN was evaluated once on the 374-image CarDD test split at threshold 0.5:
+macro-F1 0.8171 and exact-match accuracy 0.6337.
+
+\begin{table}[htbp]
+\centering
+\caption{Measured per-class CNN results on the CarDD test split.}
+\tabstyle
+\begin{tabular}{lrrrr}
+\toprule
+\sffamily\bfseries Class & \sffamily\bfseries Precision & \sffamily\bfseries Recall &
+\sffamily\bfseries F1 & \sffamily\bfseries Support \\
+\midrule
+dent          & 0.8208 & 0.9045 & 0.8606 & 157 \\
+scratch       & 0.8191 & 0.8907 & 0.8534 & 183 \\
+crack         & 0.6667 & 0.6250 & 0.6452 & 48 \\
+glass shatter & 0.9571 & 0.9437 & 0.9504 & 71 \\
+lamp broken   & 0.7077 & 0.7077 & 0.7077 & 65 \\
+tire flat     & 0.9000 & 0.8710 & 0.8852 & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exact-match accuracy (0.6337) is lower than macro-F1 (0.8171) because exact
+match requires every ground-truth damage label in an image to be predicted
+correctly at once. Multi-label images therefore penalise this metric even when
+most individual classes are correct.
+
+Figure~\ref{fig:cnn-cm} shows the confusion matrices of the two weakest classes.
+The matrices of the other four classes are available under
+\code{reports/figures/cnn/}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.30\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/figures/cnn/cnn_confusion_crack.png}
+  \caption{Crack.}
+\end{subfigure}\hspace{2em}
+\begin{subfigure}[t]{0.30\textwidth}
+  \centering
+  \fig{width=\linewidth}{reports/figures/cnn/cnn_confusion_lamp_broken.png}
+  \caption{Lamp broken.}
+\end{subfigure}
+\caption{Measured CNN one-vs-rest confusion matrices for the two weakest
+classes on the CarDD test split.}
+\label{fig:cnn-cm}
+\end{figure}
+
+The 374 per-image predictions are in
+\code{reports/results/cnn_test_predictions.csv}: one image id per row, true and
+predicted damage types, per-class scores and an exact-match flag. The file is
+consistent with the canonical \code{cnn_eval_test.json}.
+
+\subsection{Measured detector results}
+
+\begin{table}[htbp]
+\centering
+\caption{Measured detector results. Damage precision/recall are 0.7087/0.6900;
+part precision/recall are 0.8823/0.8364.}
+\tabstyle
+\begin{tabular}{llrrcc}
+\toprule
+\sffamily\bfseries Detector & \sffamily\bfseries Split & \sffamily\bfseries Images &
+\sffamily\bfseries Instances & \sffamily\bfseries mAP@0.5 & \sffamily\bfseries mAP@0.5--0.95 \\
+\midrule
+Damage YOLO11n & CarDD test & 374 & 785  & 0.7091 & 0.5585 \\
+Part YOLO11n   & Parts test & 149 & 2399 & 0.8882 & 0.6548 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the Tesla T4, the damage detector takes 1.8/4.2/2.6 ms
+preprocess/inference/postprocess per image, and the part detector takes
+2.8/8.4/6.4 ms. No detector timing was measured on the local CPU.
+
+\subsection{Input and output}
+
+The public entry point \code{src.inference.predict.analyze_image(path)} first
+tries the two YOLO detectors, attaches parts by geometric containment, then falls
+back to CNN classification if detector weights are absent, and raises
+\code{ModelsUnavailableError} if no weights exist. It never returns a fabricated
+result. The JSON schema contains \code{image}, \code{source},
+\code{n_detections}, a list of detections with \code{part},
+\code{damage_type}, \code{confidence} and \code{bbox}, and \code{notes}.
+Unknown part and bbox values are \code{null}. Severity was deliberately removed
+from the schema.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item Crack is rare (898/8740 annotations and 48/374 test images) and the
+        weakest class (CNN F1 0.6452, detector mAP@0.5 0.36). It is recorded but
+        excluded from fraud-consistency rules.
+  \item Lamp broken has only 70 annotations and CNN F1 0.7077.
+  \item Glass shatter has perfect detector recall on this test split, but only
+        71 test images support the CNN result.
+  \item The image datasets contain no claim identifier, so images cannot be
+        joined to claims without a caller-supplied link.
+  \item The CNN was evaluated once; there is no repeated-seed confidence
+        interval and no resume support.
+  \item Detector part association uses geometric containment, which can fail for
+        overlapping or heavily cropped parts.
+\end{itemize}
+
+% ============================================================================
+\section{Agent 3 --- Tabular model and RF v2 (Zanaz Ikram)}
+\label{sec:tabular}
+
+\subsection{Dataset and preprocessing}
+
+The local tabular dataset \code{fraud_oracle.csv} contains 15,420 records, 33
+original features and the target \code{FraudFound_P}. The copy used here came
+from a user-provided re-encoded CSV. Its first header carried a mis-decoded
+byte-order mark (the characters \texttt{ï»¿}) in front of \code{Month}; this was
+normalized to \code{Month}. All 15,420 data rows, 33 columns, 923 fraud cases and
+cell values were left unchanged. It is documented as a re-encoded copy, not the
+byte-identical historical original.
+
+Preprocessing removes identifiers and leak-prone post-investigation fields,
+handles invalid values, drops \code{Age} from the final model, imputes missing
+values, one-hot encodes categorical variables and preserves a 23-feature input
+contract. The RF v2 work puts imputation, scaling and encoding inside a single
+scikit-learn Pipeline so they are fitted only on development data or training
+folds.
+
+\subsection{Training and frozen configuration}
+
+The frozen winner is \code{rf_tuned_contract_23}: 400 trees,
+\code{min_samples_split=20}, \code{min_samples_leaf=8},
+\code{max_features=0.3}, \code{max_depth=30}, Gini, balanced class weights and
+bootstrap. The threshold 0.50 was pre-registered and used for every development
+OOF metric and the single holdout evaluation. RepeatedStratifiedKFold used 5
+folds times 3 repeats with random state 42.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected development cross-validation candidates. Full results are in
+\code{experiments/rf_v2/cv_comparison.json}.}
+\tabstyle
+\begin{tabular}{lcccc}
+\toprule
+\sffamily\bfseries Candidate & \sffamily\bfseries CV PR-AUC & \sffamily\bfseries PR-AUC std &
+\sffamily\bfseries ROC-AUC & \sffamily\bfseries F1 @ 0.5 \\
+\midrule
+\code{rf_tuned_contract_23} & 0.1777 & 0.0237 & 0.7473 & 0.2157 \\
+\code{rf_previous_candidate} & 0.1716 & 0.0222 & 0.7384 & 0.2122 \\
+\code{extra_trees_tuned}     & 0.1753 & 0.0206 & 0.7426 & 0.2130 \\
+\code{rf_baseline_config}    & 0.1596 & 0.0219 & 0.7286 & 0.1810 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier baseline used threshold 0.4 and reported fraud precision 0.13 and
+F1 0.21 with 93 of 185 fraud cases detected. That threshold is superseded by the
+frozen RF v2 threshold 0.50.
+
+\subsection{Measured holdout results}
+
+The frozen winner was evaluated once on the untouched 3084-row holdout, which
+contains 185 fraud cases. Only the frozen winner was evaluated on the holdout,
+so this report makes no comparative improvement claim.
+
+\begin{table}[htbp]
+\centering
+\caption{RF v2 holdout results at threshold 0.50. Accuracy 0.8291, ROC-AUC
+0.7413, PR-AUC 0.1372, MCC 0.1514 and Brier 0.1348.}
+\tabstyle
+\begin{tabular}{lrr}
+\toprule
+\sffamily\bfseries Metric & \sffamily\bfseries Non-Fraud & \sffamily\bfseries Fraud \\
+\midrule
+Precision & 0.96 & 0.1437 \\
+Recall    & 0.86 & 0.3730 \\
+F1-score  & 0.87 & 0.2075 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The holdout confusion matrix is TN=2488, FP=411, FN=116, TP=69. The model finds
+69 of 185 fraud cases but produces 411 false alarms, which is why the precision
+for the fraud class is only 0.1437.
+
+\ifplaceholders
+\begin{callout}[warn]{Pending contribution --- Z.\ Ikram}
+The following items are still to be supplied and inserted here:
+\begin{itemize}
+  \item the missing tabular module code, results report, documentation and tests;
+  \item the complete tabular agent section.
+\end{itemize}
+\end{callout}
+\fi
+
+\subsection{Input and output}
+
+\code{predict.py::predict_fraud(claim_data)} accepts the 23 contract features,
+applies the deterministic sentinel recoding for \code{MonthClaimed} and
+\code{DayOfWeekClaimed}, and calls the frozen pipeline directly. It returns
+\code{prediction}, \code{fraud_probability} and \code{threshold}. The dashboard
+uses this function for its live RF panel, while the fusion layer uses it through
+\code{TabularAgent}. Its \code{pipeline.pkl} is a Git LFS object; the local copy
+has been restored and a fresh clone needs \code{git lfs pull}.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item Fraud precision is only 0.1437 at the frozen threshold.
+  \item The holdout is a random split from the same dataset, not independent
+        future data.
+  \item The holdout contains only 185 fraud cases, so metric uncertainty is
+        substantial.
+  \item The source module, a results report, documentation and
+        \code{tests/test_fraud_model.py} are absent from the repository.
+  \item The local CSV is a re-encoded copy, not the byte-identical historical
+        original; the change is documented rather than hidden.
+\end{itemize}
+
+% ============================================================================
+\section{Integration, dashboard and fusion testing}
+\label{sec:integration}
+
+\subsection{Data provisioning for the dashboards}
+
+All three git-ignored dashboard files are present locally. Two are symlinks to
+exact committed copies; the third is the normalized user-provided upload.
+
+\begin{table}[htbp]
+\centering
+\caption{Local \texttt{DATA/} provisioning. The subdirectory is shown in the
+second column; SHA-256 values are abbreviated.}
+\tabstyle
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.30\linewidth}YY}
+\toprule
+\sffamily\bfseries File & \sffamily\bfseries Source and subdirectory & \sffamily\bfseries SHA-256 \\
+\midrule
+\code{text_oof_scores.csv} & \code{predictions/nlp/}, symlink to committed CSV & \code{41846d14...495b3} \\
+\code{cnn_test_predictions.csv} & \code{predictions/cnn/}, symlink to committed CSV & \code{43ac9e48...5a00a} \\
+\code{fraud_oracle.csv} & \code{row/insurance_claims/}, normalized upload & \code{18e78f63...92d30} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The RF form now loads 23 distinct-value fields from the real tabular CSV. The
+tabular hash differs from the historical value \code{8b6aa5...ba9a6} because the
+upload was re-encoded; the normalized header is the only content-level change.
+
+\subsection{Preservation manifest}
+
+\code{config/artifact_hashes.json} records SHA-256 values for 21 pre-existing
+files. After the RF v2 and dashboard merge, eight entries were stale because of
+intentional edits and line-ending differences; the additive fusion layer changed
+two more. The manifest was regenerated at the end from the final working files,
+including the normalized tabular CSV. The preservation check now reports:
+
+\begin{samepage}
+\begin{lstlisting}
+ok=True, status='UNCHANGED', checked=21,
+mismatch_count=0, missing_count=0
+\end{lstlisting}
+\end{samepage}
+
+This is a real verification against the final local files, not a skipped test.
+
+\subsection{Fusion smoke test}
+
+The real CLI smoke test described in Section~\ref{sec:architecture} confirms
+that the three agents are called, that missing inputs are reported, and that
+rule flags reach the fusion output. It does not evaluate decision quality.
+
+\subsection{Testing status}
+
+The fusion layer has 8 synthetic coordination tests. After restoring the LFS
+object, provisioning all three DATA files and regenerating the manifest,
+\code{python -m pytest -q} reports 77 passed and the documented unittest
+dashboard suite runs 26 tests successfully. The preservation check now reports
+\code{UNCHANGED}; the tabular CSV’s different hash is recorded as a documented
+re-encoded copy rather than a silent substitution.
+
+% ============================================================================
+\section{Consolidated limitations and known gaps}
+\label{sec:limitations}
+
+\subsection{Data and linkage limitations}
+
+\begin{enumerate}
+  \item \textbf{No shared claim key.} Image datasets have no \code{ClaimID} or
+        \code{PolicyID}; image-to-claim linkage must be supplied by the caller.
+        The three result streams have never been joined on real linked claims.
+  \item \textbf{No labelled linked dataset.} There is no dataset containing one
+        validated record with image, text, tabular features and a fraud label.
+        This blocks learned fusion and fused evaluation.
+  \item \textbf{Local data provenance.} The RF pipeline needs Git LFS; the local
+        \code{fraud_oracle.csv} is a normalized re-encoded copy, documented as
+        such. A fresh clone still needs the git-ignored CSVs and
+        \code{git lfs pull}.
+\end{enumerate}
+
+\subsection{Model performance limitations}
+
+\begin{enumerate}
+  \item \textbf{Text signal is weak.} PR-AUC 0.1011 is below the random baseline
+        0.1069 and ROC-AUC 0.4451 is below 0.5.
+  \item \textbf{Tabular precision is low.} Fraud precision is 0.1437 at threshold
+        0.50, with 411 false alarms on the holdout.
+  \item \textbf{Crack is weak.} CNN F1 is 0.6452 and detector mAP@0.5 is 0.36;
+        it is excluded from fusion consistency rules.
+  \item \textbf{Small or imbalanced classes.} Text has 14 test fraud cases;
+        CarDD tire flat has 31 test images; lamp broken has 70 annotations.
+  \item \textbf{Single evaluations.} The CNN and RF v2 were each evaluated once
+        on their holdouts; no repeated-seed confidence intervals are available.
+\end{enumerate}
+
+\subsection{Fusion-layer limitations}
+
+\begin{enumerate}
+  \item \textbf{Fusion is rule-based and unmeasured.} No fused model was trained
+        and no fused accuracy, precision or recall is claimed.
+  \item \textbf{Categorical flags only.} The policy uses three binary flags, not
+        tuned numeric weights. Tuning would require measured, linked claim data.
+  \item \textbf{Thresholds are inherited.} The 0.50 tabular threshold and 0.0273
+        text threshold were chosen for their own models, not optimized jointly.
+  \item \textbf{No autonomous behaviour.} The agents do not plan, negotiate,
+        learn from interaction or adapt. This is an orchestration layer, not
+        autonomous AI.
+  \item \textbf{Decision names are triage labels.} \code{REVIEW},
+        \code{INSUFFICIENT_EVIDENCE} and \code{NORMAL} are rule outcomes, not
+        fraud verdicts.
+\end{enumerate}
+
+\subsection{Project and reproducibility limitations}
+
+\begin{enumerate}
+  \item \textbf{Tabular module code is missing.} Only frozen artefacts, the
+        public interface and RF v2 experiment reports are present; the module
+        source, its results report, documentation and tests are blank.
+  \item \textbf{No end-to-end latency} has been measured for the full fusion
+        loop; detector timings are measured separately on a Tesla T4.
+  \item \textbf{Severity was removed} from the image output contract and is not
+        part of any result.
+  \item \textbf{Fresh-clone setup} requires copying git-ignored datasets and
+        weights, restoring Git LFS, provisioning the local DATA files and
+        regenerating symlinks.
+\end{enumerate}
+
+% ============================================================================
+\section{Complete project perspective}
+\label{sec:perspective}
+
+\subsection{Lifecycle actually followed}
+
+\begin{enumerate}
+  \item \textbf{Setup and inspection.} The repository was organised into one
+        shared tree; datasets were inspected with
+        \code{scripts/inspect_dataset.py} and measured reports and figures were
+        written to \code{reports/results/}.
+  \item \textbf{Data preparation.} Annotations were converted to YOLO format with
+        leakage-safe splits (seed 42, 70/15/15), and the processed tree was built
+        with symlinks.
+  \item \textbf{Training.} All image models were trained on a Tesla T4 in Colab;
+        the text model was trained in notebooks; the tabular RF v2 candidate
+        search and freeze were performed by its owner. No training ran on the
+        local laptop.
+  \item \textbf{Evaluation.} Each model was evaluated on its own split. Recorded
+        numbers include CNN macro-F1 0.8171, detector mAP@0.5 0.7091 and 0.8882,
+        text ROC-AUC 0.4451, and RF v2 fraud F1 0.2075.
+  \item \textbf{Inference and export.} The image agent exposes a stable JSON
+        contract, the text agent exposes score functions with an out-of-fold
+        export, and the tabular agent exposes \code{predict_fraud()}. CNN test
+        predictions were exported per image.
+  \item \textbf{Integration.} Ikram added an evidence-only dashboard. An
+        additional rule-based fusion layer wraps the three real model interfaces,
+        coordinates them through a blackboard and returns a decision with
+        reasons. No fused model was trained.
+  \item \textbf{Local restoration.} Git LFS restored the real 20 MB RF pipeline,
+        all three DATA files were provisioned, the preservation manifest was
+        regenerated, and the full test suite was verified.
+  \item \textbf{Reporting.} This document was rebuilt to include all measured
+        figures, the fusion-layer design, worked example and expanded
+        limitations.
+\end{enumerate}
+
+\subsection{Reproduction commands}
+
+\cmdlabel{Local setup}
+\begin{lstlisting}
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+git lfs install --local
+git lfs pull
+python scripts/inspect_dataset.py cardd --samples 6
+python scripts/inspect_dataset.py car_parts_and_damages --samples 6
+python scripts/prepare_image_data.py
+\end{lstlisting}
+
+\cmdlabel{Tests}
+\begin{lstlisting}
+python -m pytest -q
+python -m unittest discover -s tests -v
+\end{lstlisting}
+
+\cmdlabel{Fusion demo}
+\begin{lstlisting}
+python demo/fusion_cli.py --claim-id C001 \
+  --description "Rear-ended at a red light, police report filed" \
+  --features '{"Month": "Jan", ...}' \
+  --image path/to/car.jpg --reported-damage dent,scratch
+\end{lstlisting}
+
+\cmdlabel{Evidence dashboard}
+\begin{lstlisting}
+python run_app.py
+# open http://127.0.0.1:8000/
+\end{lstlisting}
+
+\cmdlabel{GPU training and evaluation (notebooks/04\_image\_training\_colab.ipynb)}
+\begin{lstlisting}
+python -m src.image_model.train --epochs 20 --batch-size 32 --workers 2 \
+       --backbone resnet18 --pretrained --device cuda
+python -m src.image_model.evaluate --split test \
+       --predictions-csv reports/results/cnn_test_predictions.csv
+\end{lstlisting}
+
+\cmdlabel{Text model}
+\begin{lstlisting}
+pip install "scikit-learn>=1.4" joblib
+python -m src.text_model.train
+python -m src.text_model.predict "Rear-ended at a red light, police report filed"
+\end{lstlisting}
+
+\cmdlabel{Report build}
+\begin{lstlisting}
+pdflatex full_report.tex
+pdflatex full_report.tex
+\end{lstlisting}
+
+\subsection{Conclusion}
+
+Two model agents are complete with measured outputs and public interfaces; the
+image agent additionally delivers two trained detectors and a per-image test
+export. The tabular agent has a frozen RF v2 winner, measured holdout results and
+a public interface, but its source module, documentation and tests remain blank.
+Ikram’s dashboard keeps the three evidence streams separate by design. The
+additive fusion layer now wraps the three real model interfaces and coordinates
+them with a rule-based decision, so the project can honestly be described as a
+three-agent fraud-detection system with a rule-based fusion layer. It is not an
+autonomous multi-agent system, and no fused performance is claimed. The main
+blocking issue for a learned fusion model remains the absence of a labelled
+dataset that links images, text and tabular claims through one validated key.
+
+\end{document}

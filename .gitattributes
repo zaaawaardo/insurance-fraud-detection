@@ -1,1 +1,2 @@
 models/candidates/random_forest_v2/pipeline.pkl filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
