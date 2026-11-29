@@ -41,5 +41,19 @@ runs/
 
 # Environment variables
 .env
+DATA/row/
+
+# NLP/CNN CSVs: keep out of Git until owner approval
+DATA/predictions/nlp/text_oof_scores.csv
+DATA/predictions/cnn/cnn_test_predictions.csv
+
+# RF v2 row-level / checkpoint artifacts
+experiments/rf_v2/cv_fold_predictions.npz
+experiments/rf_v2/split_manifest.json
+experiments/rf_v2/resume_checkpoints/
+models/candidates/random_forest_v2/holdout_predictions.csv
+
+# Baseline duplication
+models/baseline/
 .env.*
 !.env.example
