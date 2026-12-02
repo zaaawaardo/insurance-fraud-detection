@@ -93,9 +93,38 @@ def test_choose_threshold_reaches_target_recall():
     rng = np.random.default_rng(0)
     y = rng.integers(0, 2, 500)
     p = np.clip(y * 0.4 + rng.random(500) * 0.6, 0, 1)
-    thr = choose_threshold(y, p, target_recall=0.8)
+    thr = choose_threshold(y, p, policy="recall", target_recall=0.8)
     recall = ((p >= thr) & (y == 1)).sum() / (y == 1).sum()
     assert recall >= 0.8
+
+def test_choose_threshold_maximises_f1():
+    rng = np.random.default_rng(1)
+    y = rng.integers(0, 2, 800)
+    p = np.clip(y * 0.5 + rng.random(800) * 0.5, 0, 1)
+    cuts = np.unique(p)
+    f1_scores = []
+    for cut in cuts:
+        pred = p >= cut
+        tp = (pred & (y == 1)).sum()
+        fp = (pred & (y == 0)).sum()
+        fn = (~pred & (y == 1)).sum()
+        precision = tp / max(tp + fp, 1)
+        recall = tp / max(tp + fn, 1)
+        f1_scores.append(2 * precision * recall / max(precision + recall, 1e-12))
+    thr = choose_threshold(y, p, policy="f1")
+    chosen = f1_scores[int(np.argmin(np.abs(cuts - thr)))]
+    assert chosen >= max(f1_scores) - 1e-12
+
+def test_choose_threshold_respects_alert_budget():
+    rng = np.random.default_rng(2)
+    y = rng.integers(0, 2, 500)
+    p = rng.random(500)
+    thr = choose_threshold(y, p, policy="max-flag-rate", max_flag_rate=0.1)
+    assert (p >= thr).mean() <= 0.1
+
+def test_choose_threshold_rejects_unknown_policy():
+    with pytest.raises(ValueError):
+        choose_threshold([0, 1], [0.2, 0.8], policy="accuracy")
 
 def test_oof_proba_shape_and_range():
     df = synthetic_frame(300, seed=2)

@@ -1,0 +1,17 @@
+{
+  "model": "DistilBERT",
+  "backbone": "distilbert-base-uncased",
+  "epochs": 3,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 128,
+  "train_seconds": 952.7,
+  "roc_auc": 0.4603,
+  "pr_auc": 0.1691,
+  "pr_auc_random_baseline": 0.1069,
+  "trained_on_rows": 521,
+  "test_rows": 131,
+  "permutation_p_value": 0.1963,
+  "pr_auc_ci_95": [0.0863, 0.4000],
+  "null_pr_auc_p95": 0.2240
+}

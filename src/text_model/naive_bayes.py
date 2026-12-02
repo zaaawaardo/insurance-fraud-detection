@@ -35,11 +35,43 @@ def oof_proba(X, y, alpha: float, ngram_range: tuple, n_splits: int = 5, seed: i
     return cross_val_predict(make_model(alpha, ngram_range), X, y, cv=skf,
                              method="predict_proba")[:, 1]
 
-def choose_threshold(y_true, proba, target_recall: float = 0.80, default: float = 0.30) -> float:
+THRESHOLD_POLICIES = ("f1", "max-flag-rate", "recall")
 
-    _, recall, thresholds = precision_recall_curve(y_true, proba)
-    ok = thresholds[recall[:-1] >= target_recall]
-    return float(ok.max()) if len(ok) else default
+def choose_threshold(y_true, proba, policy: str = "max-flag-rate", *, max_flag_rate: float = 0.25,
+                     target_recall: float = 0.80, default: float = 0.50) -> float:
+    """Pick a decision threshold from labelled predictions.
+
+    The policy is chosen from out-of-fold training predictions, never from the
+    test split. 'f1' maximises fraud F1; 'max-flag-rate' keeps the alert share
+    within a triage budget; 'recall' is the legacy minimum-recall rule.
+    """
+    y = np.asarray(y_true).astype(int)
+    p = np.asarray(proba, dtype=float)
+    if y.size == 0 or p.size == 0:
+        return float(default)
+
+    if policy == "recall":
+        _, recall, thresholds = precision_recall_curve(y, p)
+        ok = thresholds[recall[:-1] >= target_recall]
+        return float(ok.max()) if len(ok) else float(default)
+
+    if policy == "f1":
+        precision, recall, thresholds = precision_recall_curve(y, p)
+        if not len(thresholds):
+            return float(default)
+        precision, recall = precision[:-1], recall[:-1]
+        denominator = precision + recall
+        f1 = np.divide(2 * precision * recall, denominator,
+                       out=np.zeros_like(denominator), where=denominator > 0)
+        return float(thresholds[int(np.argmax(f1))])
+
+    if policy == "max-flag-rate":
+        if not 0 < max_flag_rate <= 1:
+            raise ValueError("max_flag_rate must be in (0, 1].")
+        flags = max(1, int(np.ceil(max_flag_rate * len(p))))
+        return float(np.sort(p)[::-1][flags - 1])
+
+    raise ValueError(f"Unknown threshold policy {policy!r}; expected one of {THRESHOLD_POLICIES}")
 
 def word_log_ratio(model: Pipeline):
 
